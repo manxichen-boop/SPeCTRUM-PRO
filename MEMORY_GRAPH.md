@@ -23,6 +23,7 @@ For a single function, look it up in `dev/function-index.md`.
 | `spectrum_extension/frontend/timetable/` | Timetable tab UI: grid, modes, export, controls |
 | `spectrum_extension/frontend/materials/` | Materials tab UI: tree, previews, download and filters |
 | `spectrum_extension/frontend/due-updates/` | Full-tab Due and Updates views: course filter, sections, countdowns, saved state, rail badges |
+| `spectrum_extension/frontend/ai-tutor/` | AI Tutor dialog (task picker, chat / study notes / mind map), AI slide notes, AI Preferences card, strings, Markdown and mind map rendering |
 | `spectrum_extension/frontend/content/` | Content script and its CSS, injected on spectrum.um.edu.my |
 | `spectrum_extension/frontend/styles/` | All popup CSS as `NN-name.css` in feature subfolders; `NN` is the load order |
 | `spectrum_extension/backend/background/` | Service worker: auto-attendance alarm, notifications, file preview, form submit |
@@ -31,6 +32,7 @@ For a single function, look it up in `dev/function-index.md`.
 | `spectrum_extension/backend/attendance/` | Live attendance probing, quick auto-take, submit, PIN modal |
 | `spectrum_extension/backend/timetable/` | Timetable data and storage |
 | `spectrum_extension/backend/materials/` | Moodle file resolution and file helpers |
+| `spectrum_extension/backend/ai-tutor/` | AI provider calls (Claude or OpenAI-compatible, streamed), assignment page and attachment reading, notes folder |
 | `spectrum_extension/libs/` | Vendored libraries. Never edit. |
 | `spectrum_extension/icons/` | Icons and images |
 

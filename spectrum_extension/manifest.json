@@ -38,6 +38,11 @@
       "description": "Toggle SPeCTRUM Pro floating pinned panel"
     }
   },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
   "host_permissions": [
     "https://spectrum.um.edu.my/*"
   ],

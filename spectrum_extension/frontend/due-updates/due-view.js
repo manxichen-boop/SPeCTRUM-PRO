@@ -339,7 +339,10 @@ function duDueActionsInnerHtml(item) {
   const hideHtml = duHasRealId(item.src)
     ? `<button type="button" class="du-btn" data-du-hide="${duEsc(item.id)}">${duEsc(t('dueUpdates', 'hideFromDue'))}</button>`
     : '';
-  return primaryHtml + hideHtml;
+  const aiHtml = (!item.submitted && duHasRealId(item.src) && typeof aiTutorOpen === 'function')
+    ? `<button type="button" class="du-btn" data-ai-tutor="${duEsc(item.src.id)}">${duEsc(typeof aiT === 'function' ? aiT('entry') : 'AI Tutor')}</button>`
+    : '';
+  return primaryHtml + aiHtml + hideHtml;
 }
 
 function duUpdateDueDetailInPlace(detailEl, item) {

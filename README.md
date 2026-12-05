@@ -54,6 +54,37 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 
 ---
 
+### 🆕 What's New (December 2026)
+
+#### 🗂️ "This Week" Home Grid
+- The right half of the Activities tab is now a **weekly home grid** with a large **Week N** header (the mini-calendar on the left is unchanged).
+- Tiles: **Assignments** due this week and later, **Announcements**, **Save this week's materials**, **AI Tutor**, **Next class** (1-click attendance), **Tests & exams**, plus shortcuts to Timetable, Materials, the activity feed and Full Screen.
+- **Drag to reorder**: every tile has a six-dot grip; your order is remembered.
+- Picking a day, filter or course on the left switches back to the classic card stream; a **← This week** pill returns to the grid.
+
+#### 📣 Whole-Page Announcement Scan
+- Lecturers post notices in different places, so each course page is scanned in full: **every forum** (not only "Announcements"), text and pages in the **current week's section**, and notice-like text elsewhere on the page (keyword match, collapsed by default).
+- Results are cached, refreshed automatically every 4 hours, and can be rescanned by hand.
+
+#### ⚠️ 3-Day Quiz / Presentation Banner
+- A scrolling banner appears at the top when a **quiz, test or presentation** is due in the next 3 days, from assignments/quizzes and from announcements. Click it to open the announcements view.
+- Understands written dates ("7 Dec", "12/12") and **relative dates** counted from the post date: "next Tuesday", "this Friday", "Selasa minggu depan", "Khamis ini", "下周二", "本周五", tomorrow / esok / 明天.
+- ⚠️ **Disclaimer**: items are auto-detected and **not 100% accurate**. Always confirm with the original notice yourself.
+
+#### 📥 Save This Week's Materials
+- **This Week** button in Materials (and a home-grid tile) finds the current week's slides and tutorials across all courses and saves them into a folder you choose: `Course / Week NN / file`.
+- Choose the save folder in **Preferences**, and whether to keep **PDF**, **PPTX** or **both** when a file exists in both formats (PDF by default).
+
+#### ✨ AI Tutor (bring your own API key)
+- **Assignment tutoring**: reads the task page and its attachments, then guides you step by step (it coaches, it does not hand out answers). Chat, study-notes and mind-map modes.
+- **Slides → Obsidian notes**: turns lecture slides into Markdown study notes and saves them into a folder you pick (e.g. your Obsidian vault).
+- Set the provider and API key in **Preferences** (Claude by default; OpenAI-compatible endpoints supported).
+
+#### 🧰 Cleaner Toolbar
+- Less-used header controls (language, theme, glass tuner, AI, diagnostics, About) moved into one **⋯ More** menu. Sync, Pin, Full Screen and the attendance monitor stay visible.
+
+---
+
 ## 🖥️ Workspace Display Modes
 
 - **Compact Popup (520px × 600px)**:
@@ -71,6 +102,7 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 - **Local-Only Sandbox**: Zero remote servers, zero external analytics, and zero telemetry.
 - **No Account Creation**: SPeCTRUM Pro functions exclusively through your existing browser session. Your student credentials/passwords are never requested, stored, or processed.
 - **Direct Connection**: All network calls connect exclusively to `spectrum.um.edu.my` and Microsoft SSO endpoints.
+- **AI features are opt-in**: only if you add your own API key, the content you choose to send (task text, attachments, slides) goes directly from your browser to the AI provider you configured. The key is stored locally in `chrome.storage.local`.
 - Read our full [Privacy Policy](PRIVACY.md).
 
 ---

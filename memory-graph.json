@@ -132,6 +132,16 @@
       "summary": "Full-tab Due and Updates views: shared course filter, collapsible sections, countdowns, saved view state and rail badges, plus the Due and Updates renderers."
     },
     {
+      "id": "spectrum_extension/frontend/ai-tutor/",
+      "kind": "folder",
+      "summary": "AI Tutor dialog (pick a pending task, read its page and files, chat / study notes / mind map), AI slide notes from Materials, the AI Tutor Preferences card, its strings and the Markdown and mind map renderers."
+    },
+    {
+      "id": "spectrum_extension/backend/ai-tutor/",
+      "kind": "folder",
+      "summary": "AI provider calls (Claude Messages API or an OpenAI-compatible endpoint, streamed, with the user's own key), reading an assignment page and its attachments into model inputs, and the notes folder for saved Markdown."
+    },
+    {
       "id": "spectrum_extension/frontend/content/",
       "kind": "folder",
       "summary": "Content script + css on spectrum.um.edu.my: floating capsule and iframe panel hosting popup.html?mode=floating, Present pre-selection on attendance forms, module-hash deep links. Handles OPEN_FLOATING_PANEL / TOGGLE_FLOATING_PANEL."
@@ -208,6 +218,15 @@
     { "from": "spectrum_extension/popup/modules/timetable.js", "to": "spectrum_extension/backend/sync/", "type": "storage", "detail": "cross-window live sync via storage.onChanged, guarded by window._hasTimetableStorageListener" },
     { "from": "spectrum_extension/popup/theme-init.js", "to": "spectrum_extension/frontend/core/", "type": "storage", "detail": "reads localStorage spectrum_theme written by setAppTheme; spectrum_custom_bg written by liquid-glass.js" },
     { "from": "spectrum_extension/frontend/surfaces/", "to": "spectrum_extension/frontend/due-updates/", "type": "calls", "detail": "setFullTabMode calls renderDueView / renderUpdatesView" },
-    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/frontend/activities/", "type": "storage", "detail": "reads hiddenAssignmentIds through isAssignmentHidden; owns dueLayout, updatesGrouping, dueUpdatesHiddenCourses, dueUpdatesCollapsed, starredAnnouncementIds, updatesLastSeenAt, updatesSeenIds" }
+    { "from": "spectrum_extension/frontend/materials/", "to": "spectrum_extension/backend/materials/", "type": "storage", "detail": "preferredDocFormat ('pdf' default | 'pptx' | 'both'): which copy to keep when a material exists as both PDF and PPTX; set in Preferences, read by the weekly downloader and open for other features" },
+    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/frontend/activities/", "type": "storage", "detail": "reads hiddenAssignmentIds through isAssignmentHidden; owns dueLayout, updatesGrouping, dueUpdatesHiddenCourses, dueUpdatesCollapsed, starredAnnouncementIds, updatesLastSeenAt, updatesSeenIds" },
+    { "from": "spectrum_extension/frontend/activities/", "to": "spectrum_extension/backend/fetchers/", "type": "storage", "detail": "home week grid calls homeNoticeScanAll (notice-wide-scan.js) and reads its homeNoticeScan cache: forum posts, week-section text and keyword labels from whole course pages" },
+    { "from": "spectrum_extension/frontend/activities/", "to": "spectrum_extension/frontend/materials/", "type": "calls", "detail": "home week grid tiles open weeklyMatOpenDialog; AI tiles call aiTutorOpen / aiNotesOpen when loaded" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/frontend/ai-tutor/", "type": "includes", "detail": "popup feature files; empty #group-ai-tutor card and the AI entry buttons" },
+    { "from": "spectrum_extension/popup/popup.html", "to": "spectrum_extension/backend/ai-tutor/", "type": "includes", "detail": "popup feature files" },
+    { "from": "spectrum_extension/frontend/ai-tutor/", "to": "spectrum_extension/backend/ai-tutor/", "type": "calls", "detail": "aiTutorStream, aiTutorFetchAssignmentContext, aiTutorFileToPart, aiNotesSaveMarkdown" },
+    { "from": "spectrum_extension/backend/ai-tutor/", "to": "spectrum_extension/backend/materials/", "type": "calls", "detail": "materialsFetchFileWithRedirect to download Moodle resources" },
+    { "from": "spectrum_extension/frontend/due-updates/", "to": "spectrum_extension/frontend/ai-tutor/", "type": "calls", "detail": "Due detail shows an AI Tutor button (data-ai-tutor) handled by the AI tutor document click listener" },
+    { "from": "spectrum_extension/frontend/ai-tutor/", "to": "spectrum_extension/frontend/materials/", "type": "storage", "detail": "owns chrome.storage.local aiTutorSettings (provider, keys, model, reply language, notes prompt) and IndexedDB spectrum-pro-ai notes folder; reads preferredDocFormat" }
   ]
 }

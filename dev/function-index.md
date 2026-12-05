@@ -17,12 +17,74 @@ Output is deterministic (sorted, no timestamps).
 
 | metric | count |
 |---|---|
-| files indexed | 69 |
-| functions listed | 501 |
+| files indexed | 82 |
+| functions listed | 693 |
 | window.* exports listed | 141 |
 | parse errors | 0 |
 
 ## By file
+
+### backend/ai-tutor/ai-provider.js
+
+Lines: 298
+
+| name | line | where |
+|---|---|---|
+| aiTutorCleanAssistantBlocks | 137 | top-level |
+| aiTutorEnsureHostPermission | 75 | top-level |
+| aiTutorHasKey | 52 | top-level |
+| aiTutorHttpError | 169 | top-level |
+| aiTutorLoadSettings | 29 | top-level |
+| aiTutorModelLabel | 58 | top-level |
+| aiTutorOpenAIOrigin | 65 | top-level |
+| aiTutorReadSse | 145 | top-level |
+| aiTutorReplyLanguageName | 292 | top-level |
+| aiTutorSaveSettings | 41 | top-level |
+| aiTutorStream | 273 | top-level |
+| aiTutorStreamAnthropic | 184 | top-level |
+| aiTutorStreamOpenAI | 241 | top-level |
+| aiTutorToAnthropicMessages | 90 | top-level |
+| aiTutorToOpenAIMessages | 113 | top-level |
+
+### backend/ai-tutor/assignment-context.js
+
+Lines: 235
+
+| name | line | where |
+|---|---|---|
+| aiTutorAssignmentUrl | 12 | top-level |
+| aiTutorBlobToBase64 | 127 | top-level |
+| aiTutorCollectFiles | 43 | top-level |
+| aiTutorDecodeXmlText | 149 | top-level |
+| aiTutorDocxToText | 153 | top-level |
+| aiTutorDownload | 108 | top-level |
+| aiTutorFetchAssignmentContext | 69 | top-level |
+| aiTutorFileExt | 27 | top-level |
+| aiTutorFileNameFromUrl | 18 | top-level |
+| aiTutorFileToPart | 197 | top-level |
+| aiTutorFitPdfBudget | 225 | top-level |
+| aiTutorHtmlToText | 32 | top-level |
+| aiTutorIpynbToText | 186 | top-level |
+| aiTutorPdfToText | 136 | top-level |
+| aiTutorPptxToText | 165 | top-level |
+
+### backend/ai-tutor/notes-folder.js
+
+Lines: 124
+
+| name | line | where |
+|---|---|---|
+| aiNotesCanPickFolder | 44 | top-level |
+| aiNotesDownloadBlob | 111 | top-level |
+| aiNotesEnsureDirPermission | 57 | top-level |
+| aiNotesGetDir | 19 | top-level |
+| aiNotesIdbOpen | 10 | top-level |
+| aiNotesPickDir | 49 | top-level |
+| aiNotesSafeName | 67 | top-level |
+| aiNotesSaveFile | 90 | top-level |
+| aiNotesSaveMarkdown | 107 | top-level |
+| aiNotesSetDir | 32 | top-level |
+| aiNotesUniqueFileHandle | 76 | top-level |
 
 ### backend/attendance/auto-take-and-submit.js
 
@@ -159,6 +221,23 @@ Lines: 167
 |---|---|---|
 | fetchCourseMaterialsDirectly | 3 | top-level |
 
+### backend/fetchers/notice-wide-scan.js
+
+Lines: 256
+
+| name | line | where |
+|---|---|---|
+| homeNoticeAbsUrl | 27 | top-level |
+| homeNoticeHash | 20 | top-level |
+| homeNoticeIsWeekSection | 52 | top-level |
+| homeNoticeLoadCache | 248 | top-level |
+| homeNoticeReadForum | 90 | top-level |
+| homeNoticeScanAll | 213 | top-level |
+| homeNoticeScanCourse | 142 | top-level |
+| homeNoticeSectionBlocks | 67 | top-level |
+| homeNoticeSections | 34 | top-level |
+| homeNoticeText | 13 | top-level |
+
 ### backend/materials/file-utils.js
 
 Lines: 247
@@ -182,6 +261,24 @@ Lines: 185
 | materialsSubmitOidcFormIfPresent | 5 | top-level |
 | persistCoursesCache | 174 | top-level |
 | updateSidebarFileBadge | 163 | top-level |
+
+### backend/materials/week-matching.js
+
+Lines: 211
+
+| name | line | where |
+|---|---|---|
+| weeklyMatApplyFormatPreference | 193 | top-level |
+| weeklyMatClassifyFile | 120 | top-level |
+| weeklyMatDocBaseName | 183 | top-level |
+| weeklyMatDocKind | 174 | top-level |
+| weeklyMatExtractDateRange | 83 | top-level |
+| weeklyMatExtractWeekNumbers | 47 | top-level |
+| weeklyMatFindWeekFiles | 131 | top-level |
+| weeklyMatGetWeekRange | 30 | top-level |
+| weeklyMatLoadPreferredFormat | 164 | top-level |
+| weeklyMatMondayOf | 21 | top-level |
+| weeklyMatResolveYear | 71 | top-level |
 
 ### backend/sync/cache-boot.js
 
@@ -347,6 +444,50 @@ Lines: 821
 | restoreAllAttendanceActivities | 398 | top-level |
 | restoreAttendanceActivity | 349 | top-level |
 
+### frontend/activities/home-week-grid.js
+
+Lines: 801
+
+| name | line | where |
+|---|---|---|
+| homeGridAction | 619 | top-level |
+| homeGridAddGrips | 544 | top-level |
+| homeGridAgo | 114 | top-level |
+| homeGridAlertWhen | 337 | top-level |
+| homeGridApplyOrder | 556 | top-level |
+| homeGridBindDrag | 571 | top-level |
+| homeGridCourses | 194 | top-level |
+| homeGridDateLabel | 109 | top-level |
+| homeGridDetailHtml | 501 | top-level |
+| homeGridDueMs | 123 | top-level |
+| homeGridEsc | 85 | top-level |
+| homeGridFindDate | 291 | top-level |
+| homeGridGridHtml | 447 | top-level |
+| homeGridHeaderHtml | 412 | top-level |
+| homeGridIsActiveSurface | 89 | top-level |
+| homeGridIsNew | 185 | top-level |
+| homeGridLoadScan | 783 | top-level |
+| homeGridMaterialsCount | 436 | top-level |
+| homeGridMount | 704 | top-level |
+| homeGridNextClassHtml | 422 | top-level |
+| homeGridNoticeRow | 388 | top-level |
+| homeGridNotices | 155 | top-level |
+| homeGridOnClick | 661 | top-level |
+| homeGridOpenUrl | 103 | top-level |
+| homeGridRelativeWeekday | 243 | top-level |
+| homeGridRender | 523 | top-level |
+| homeGridRenderTicker | 349 | top-level |
+| homeGridSaveOrder | 566 | top-level |
+| homeGridScanNotices | 200 | top-level |
+| homeGridScanStatus | 405 | top-level |
+| homeGridScheduleRender | 604 | top-level |
+| homeGridSetOn | 609 | top-level |
+| homeGridT | 77 | top-level |
+| homeGridTaskList | 132 | top-level |
+| homeGridTaskRow | 372 | top-level |
+| homeGridUpcomingAlerts | 306 | top-level |
+| homeGridWeek | 93 | top-level |
+
 ### frontend/activities/lists-and-timeline-2.js
 
 Lines: 320
@@ -416,6 +557,100 @@ Lines: 316
 | setSpineFocalRatio | 30 | top-level |
 | syncSpineFocalUI | 76 | top-level |
 | updateActiveSpineNode | 123 | top-level |
+
+### frontend/ai-tutor/ai-tutor-i18n.js
+
+Lines: 294
+
+| name | line | where |
+|---|---|---|
+| aiT | 287 | top-level |
+
+### frontend/ai-tutor/ai-tutor-modal.js
+
+Lines: 699
+
+| name | line | where |
+|---|---|---|
+| aiTutorApplyEntryLabels | 643 | top-level |
+| aiTutorBack | 106 | top-level |
+| aiTutorBindEntryPoints | 656 | top-level |
+| aiTutorClose | 100 | top-level |
+| aiTutorDueLabel | 56 | top-level |
+| aiTutorEnsureDialog | 69 | top-level |
+| aiTutorFileStatusText | 258 | top-level |
+| aiTutorGoToSettings | 162 | top-level |
+| aiTutorHistoryForApi | 524 | top-level |
+| aiTutorIsDark | 25 | top-level |
+| aiTutorIsSmallSurface | 20 | top-level |
+| aiTutorMessageHtml | 464 | top-level |
+| aiTutorModeInstruction | 358 | top-level |
+| aiTutorModeName | 410 | top-level |
+| aiTutorOpen | 124 | top-level |
+| aiTutorParseDue | 30 | top-level |
+| aiTutorPendingTasks | 37 | top-level |
+| aiTutorRefreshLanguage | 684 | top-level |
+| aiTutorRenderChat | 416 | top-level |
+| aiTutorRenderFileRows | 267 | top-level |
+| aiTutorRenderMessages | 492 | top-level |
+| aiTutorRenderNeedKey | 155 | top-level |
+| aiTutorRenderPick | 176 | top-level |
+| aiTutorRenderPrep | 289 | top-level |
+| aiTutorRunTurn | 537 | top-level |
+| aiTutorSelectTask | 210 | top-level |
+| aiTutorSend | 512 | top-level |
+| aiTutorSetHeader | 112 | top-level |
+| aiTutorStart | 393 | top-level |
+| aiTutorSystemPrompt | 344 | top-level |
+| aiTutorTaskText | 372 | top-level |
+| aiTutorToolAction | 601 | top-level |
+| aiTutorTranscriptMarkdown | 590 | top-level |
+| aiTutorUpdateBusyUi | 506 | top-level |
+
+### frontend/ai-tutor/ai-tutor-render.js
+
+Lines: 252
+
+| name | line | where |
+|---|---|---|
+| aiTutorEsc | 5 | top-level |
+| aiTutorInlineMd | 9 | top-level |
+| aiTutorParseOutline | 148 | top-level |
+| aiTutorRenderList | 117 | top-level |
+| aiTutorRenderMarkdown | 21 | top-level |
+| aiTutorRenderMindmapSvg | 190 | top-level |
+| aiTutorTextWidth | 181 | top-level |
+
+### frontend/ai-tutor/ai-tutor-settings.js
+
+Lines: 177
+
+| name | line | where |
+|---|---|---|
+| aiTutorBindPrefCard | 103 | top-level |
+| aiTutorInitPrefCard | 163 | top-level |
+| aiTutorReadPrefForm | 86 | top-level |
+| aiTutorRenderPrefCard | 8 | top-level |
+
+### frontend/ai-tutor/slide-notes.js
+
+Lines: 351
+
+| name | line | where |
+|---|---|---|
+| aiNotesBaseName | 29 | top-level |
+| aiNotesBindEntryButton | 339 | top-level |
+| aiNotesCollectFiles | 44 | top-level |
+| aiNotesCourses | 16 | top-level |
+| aiNotesEnsureDialog | 75 | top-level |
+| aiNotesFileExt | 21 | top-level |
+| aiNotesGenerate | 276 | top-level |
+| aiNotesGetDocFormat | 33 | top-level |
+| aiNotesOpen | 136 | top-level |
+| aiNotesRenderList | 163 | top-level |
+| aiNotesRenderMeta | 223 | top-level |
+| aiNotesSystemPrompt | 250 | top-level |
+| aiNotesUpdateGo | 236 | top-level |
 
 ### frontend/boot/popup-boot-1.js
 
@@ -580,24 +815,24 @@ Lines: 190
 
 ### frontend/core/i18n.js
 
-Lines: 1600
+Lines: 1681
 
 | name | line | where |
 |---|---|---|
-| currentLang | 1557 | window.* export |
-| formatMonthYearHeading | 985 | top-level |
-| formatMonthYearHeading | 1081 | window.* export |
-| I18N | 1548 | window.* export |
-| setAppLanguage | 1549 | window.* export |
-| setAppLanguage | 1560 | top-level |
-| t | 976 | top-level |
-| t | 1547 | window.* export |
-| updateHeaderTranslations | 1381 | top-level |
-| updateMaterialsTranslations | 1280 | top-level |
-| updatePreferencesTranslations | 1118 | top-level |
-| updateSidebarLabels | 1083 | top-level |
-| updateTimetableTranslations | 998 | top-level |
-| updateTimetableTranslations | 1080 | window.* export |
+| currentLang | 1638 | window.* export |
+| formatMonthYearHeading | 1066 | top-level |
+| formatMonthYearHeading | 1162 | window.* export |
+| I18N | 1629 | window.* export |
+| setAppLanguage | 1630 | window.* export |
+| setAppLanguage | 1641 | top-level |
+| t | 1057 | top-level |
+| t | 1628 | window.* export |
+| updateHeaderTranslations | 1462 | top-level |
+| updateMaterialsTranslations | 1361 | top-level |
+| updatePreferencesTranslations | 1199 | top-level |
+| updateSidebarLabels | 1164 | top-level |
+| updateTimetableTranslations | 1079 | top-level |
+| updateTimetableTranslations | 1161 | window.* export |
 
 ### frontend/core/materials-globals.js
 
@@ -648,13 +883,13 @@ Lines: 13
 
 ### frontend/due-updates/due-view.js
 
-Lines: 742
+Lines: 745
 
 | name | line | where |
 |---|---|---|
-| duBindDueDetailEvents | 556 | top-level |
-| duBindDueListEvents | 497 | top-level |
-| duCaptureDueFocus | 580 | top-level |
+| duBindDueDetailEvents | 559 | top-level |
+| duBindDueListEvents | 500 | top-level |
+| duCaptureDueFocus | 583 | top-level |
 | duDueActionsInnerHtml | 333 | top-level |
 | duDueCardHtml | 166 | top-level |
 | duDueCrumbsInnerHtml | 299 | top-level |
@@ -666,12 +901,12 @@ Lines: 742
 | duFormatDueTime | 17 | top-level |
 | duHasRealId | 25 | top-level |
 | duPrepareDueDescription | 234 | top-level |
-| duRenderDueBody | 648 | top-level |
-| duRenderDueDetail | 370 | top-level |
+| duRenderDueBody | 651 | top-level |
+| duRenderDueDetail | 373 | top-level |
 | duResolveDueOcc | 36 | top-level |
 | duResolveDueUrl | 29 | top-level |
-| duRestoreDueFocus | 614 | top-level |
-| duUpdateDueDetailInPlace | 345 | top-level |
+| duRestoreDueFocus | 617 | top-level |
+| duUpdateDueDetailInPlace | 348 | top-level |
 
 ### frontend/due-updates/shared-list.js
 
@@ -817,6 +1052,43 @@ Lines: 1160
 | materialsUpdateExpandAllButtonState | 1074 | top-level |
 | materialsUpdateSelectAllButtonState | 1032 | top-level |
 
+### frontend/materials/materials-weekly-download.js
+
+Lines: 538
+
+| name | line | where |
+|---|---|---|
+| weeklyMatBindEntryButton | 520 | top-level |
+| weeklyMatBindPrefFolder | 108 | top-level |
+| weeklyMatCanPickFolder | 64 | top-level |
+| weeklyMatCourses | 24 | top-level |
+| weeklyMatEnsureDialog | 164 | top-level |
+| weeklyMatEnsureFolderPermission | 151 | top-level |
+| weeklyMatFallbackRoot | 403 | top-level |
+| weeklyMatFetchEntry | 440 | top-level |
+| weeklyMatFileKey | 249 | top-level |
+| weeklyMatFormatDate | 261 | top-level |
+| weeklyMatGetSubdir | 416 | top-level |
+| weeklyMatIdbGet | 39 | top-level |
+| weeklyMatIdbOpen | 30 | top-level |
+| weeklyMatIdbSet | 52 | top-level |
+| weeklyMatIsPopupSurface | 159 | top-level |
+| weeklyMatOpenDialog | 376 | top-level |
+| weeklyMatPickFolder | 69 | top-level |
+| weeklyMatRenderFolderRow | 275 | top-level |
+| weeklyMatRenderList | 302 | top-level |
+| weeklyMatRenderPrefFolder | 79 | top-level |
+| weeklyMatRenderStaticText | 265 | top-level |
+| weeklyMatRunScan | 364 | top-level |
+| weeklyMatSelectedMatches | 257 | top-level |
+| weeklyMatSetProgress | 407 | top-level |
+| weeklyMatShiftWeek | 241 | top-level |
+| weeklyMatStartDownload | 458 | top-level |
+| weeklyMatT | 20 | top-level |
+| weeklyMatUpdateStartButton | 294 | top-level |
+| weeklyMatVisibleMatches | 253 | top-level |
+| weeklyMatWriteFile | 425 | top-level |
+
 ### frontend/modals/about-search-misc.js
 
 Lines: 195
@@ -922,6 +1194,17 @@ Lines: 358
 | initThemeControls | 39 | top-level |
 | openDetachedWindow | 98 | top-level |
 | setFullTabMode | 225 | top-level |
+
+### frontend/surfaces/toolbar-menu.js
+
+Lines: 115
+
+| name | line | where |
+|---|---|---|
+| toolbarMenuBuild | 19 | top-level |
+| toolbarMenuInit | 80 | top-level |
+| toolbarMenuLabel | 72 | top-level |
+| toolbarMenuT | 12 | top-level |
 
 ### frontend/timetable/timetable-controls.js
 
@@ -1167,6 +1450,106 @@ marker, because duplicate names across files matter here.
 | _hasTimetableResizeListener | frontend/timetable/timetable-controls.js:415 |  |
 | _hasTimetableStorageListener | popup/modules/timetable.js:57 |  |
 | _timelineKeyNavBound | frontend/activities/lists-and-timeline.js:843 |  |
+| aiNotesBaseName | frontend/ai-tutor/slide-notes.js:29 |  |
+| aiNotesBindEntryButton | frontend/ai-tutor/slide-notes.js:339 |  |
+| aiNotesCanPickFolder | backend/ai-tutor/notes-folder.js:44 |  |
+| aiNotesCollectFiles | frontend/ai-tutor/slide-notes.js:44 |  |
+| aiNotesCourses | frontend/ai-tutor/slide-notes.js:16 |  |
+| aiNotesDownloadBlob | backend/ai-tutor/notes-folder.js:111 |  |
+| aiNotesEnsureDialog | frontend/ai-tutor/slide-notes.js:75 |  |
+| aiNotesEnsureDirPermission | backend/ai-tutor/notes-folder.js:57 |  |
+| aiNotesFileExt | frontend/ai-tutor/slide-notes.js:21 |  |
+| aiNotesGenerate | frontend/ai-tutor/slide-notes.js:276 |  |
+| aiNotesGetDir | backend/ai-tutor/notes-folder.js:19 |  |
+| aiNotesGetDocFormat | frontend/ai-tutor/slide-notes.js:33 |  |
+| aiNotesIdbOpen | backend/ai-tutor/notes-folder.js:10 |  |
+| aiNotesOpen | frontend/ai-tutor/slide-notes.js:136 |  |
+| aiNotesPickDir | backend/ai-tutor/notes-folder.js:49 |  |
+| aiNotesRenderList | frontend/ai-tutor/slide-notes.js:163 |  |
+| aiNotesRenderMeta | frontend/ai-tutor/slide-notes.js:223 |  |
+| aiNotesSafeName | backend/ai-tutor/notes-folder.js:67 |  |
+| aiNotesSaveFile | backend/ai-tutor/notes-folder.js:90 |  |
+| aiNotesSaveMarkdown | backend/ai-tutor/notes-folder.js:107 |  |
+| aiNotesSetDir | backend/ai-tutor/notes-folder.js:32 |  |
+| aiNotesSystemPrompt | frontend/ai-tutor/slide-notes.js:250 |  |
+| aiNotesUniqueFileHandle | backend/ai-tutor/notes-folder.js:76 |  |
+| aiNotesUpdateGo | frontend/ai-tutor/slide-notes.js:236 |  |
+| aiT | frontend/ai-tutor/ai-tutor-i18n.js:287 |  |
+| aiTutorApplyEntryLabels | frontend/ai-tutor/ai-tutor-modal.js:643 |  |
+| aiTutorAssignmentUrl | backend/ai-tutor/assignment-context.js:12 |  |
+| aiTutorBack | frontend/ai-tutor/ai-tutor-modal.js:106 |  |
+| aiTutorBindEntryPoints | frontend/ai-tutor/ai-tutor-modal.js:656 |  |
+| aiTutorBindPrefCard | frontend/ai-tutor/ai-tutor-settings.js:103 |  |
+| aiTutorBlobToBase64 | backend/ai-tutor/assignment-context.js:127 |  |
+| aiTutorCleanAssistantBlocks | backend/ai-tutor/ai-provider.js:137 |  |
+| aiTutorClose | frontend/ai-tutor/ai-tutor-modal.js:100 |  |
+| aiTutorCollectFiles | backend/ai-tutor/assignment-context.js:43 |  |
+| aiTutorDecodeXmlText | backend/ai-tutor/assignment-context.js:149 |  |
+| aiTutorDocxToText | backend/ai-tutor/assignment-context.js:153 |  |
+| aiTutorDownload | backend/ai-tutor/assignment-context.js:108 |  |
+| aiTutorDueLabel | frontend/ai-tutor/ai-tutor-modal.js:56 |  |
+| aiTutorEnsureDialog | frontend/ai-tutor/ai-tutor-modal.js:69 |  |
+| aiTutorEnsureHostPermission | backend/ai-tutor/ai-provider.js:75 |  |
+| aiTutorEsc | frontend/ai-tutor/ai-tutor-render.js:5 |  |
+| aiTutorFetchAssignmentContext | backend/ai-tutor/assignment-context.js:69 |  |
+| aiTutorFileExt | backend/ai-tutor/assignment-context.js:27 |  |
+| aiTutorFileNameFromUrl | backend/ai-tutor/assignment-context.js:18 |  |
+| aiTutorFileStatusText | frontend/ai-tutor/ai-tutor-modal.js:258 |  |
+| aiTutorFileToPart | backend/ai-tutor/assignment-context.js:197 |  |
+| aiTutorFitPdfBudget | backend/ai-tutor/assignment-context.js:225 |  |
+| aiTutorGoToSettings | frontend/ai-tutor/ai-tutor-modal.js:162 |  |
+| aiTutorHasKey | backend/ai-tutor/ai-provider.js:52 |  |
+| aiTutorHistoryForApi | frontend/ai-tutor/ai-tutor-modal.js:524 |  |
+| aiTutorHtmlToText | backend/ai-tutor/assignment-context.js:32 |  |
+| aiTutorHttpError | backend/ai-tutor/ai-provider.js:169 |  |
+| aiTutorInitPrefCard | frontend/ai-tutor/ai-tutor-settings.js:163 |  |
+| aiTutorInlineMd | frontend/ai-tutor/ai-tutor-render.js:9 |  |
+| aiTutorIpynbToText | backend/ai-tutor/assignment-context.js:186 |  |
+| aiTutorIsDark | frontend/ai-tutor/ai-tutor-modal.js:25 |  |
+| aiTutorIsSmallSurface | frontend/ai-tutor/ai-tutor-modal.js:20 |  |
+| aiTutorLoadSettings | backend/ai-tutor/ai-provider.js:29 |  |
+| aiTutorMessageHtml | frontend/ai-tutor/ai-tutor-modal.js:464 |  |
+| aiTutorModeInstruction | frontend/ai-tutor/ai-tutor-modal.js:358 |  |
+| aiTutorModelLabel | backend/ai-tutor/ai-provider.js:58 |  |
+| aiTutorModeName | frontend/ai-tutor/ai-tutor-modal.js:410 |  |
+| aiTutorOpen | frontend/ai-tutor/ai-tutor-modal.js:124 |  |
+| aiTutorOpenAIOrigin | backend/ai-tutor/ai-provider.js:65 |  |
+| aiTutorParseDue | frontend/ai-tutor/ai-tutor-modal.js:30 |  |
+| aiTutorParseOutline | frontend/ai-tutor/ai-tutor-render.js:148 |  |
+| aiTutorPdfToText | backend/ai-tutor/assignment-context.js:136 |  |
+| aiTutorPendingTasks | frontend/ai-tutor/ai-tutor-modal.js:37 |  |
+| aiTutorPptxToText | backend/ai-tutor/assignment-context.js:165 |  |
+| aiTutorReadPrefForm | frontend/ai-tutor/ai-tutor-settings.js:86 |  |
+| aiTutorReadSse | backend/ai-tutor/ai-provider.js:145 |  |
+| aiTutorRefreshLanguage | frontend/ai-tutor/ai-tutor-modal.js:684 |  |
+| aiTutorRenderChat | frontend/ai-tutor/ai-tutor-modal.js:416 |  |
+| aiTutorRenderFileRows | frontend/ai-tutor/ai-tutor-modal.js:267 |  |
+| aiTutorRenderList | frontend/ai-tutor/ai-tutor-render.js:117 |  |
+| aiTutorRenderMarkdown | frontend/ai-tutor/ai-tutor-render.js:21 |  |
+| aiTutorRenderMessages | frontend/ai-tutor/ai-tutor-modal.js:492 |  |
+| aiTutorRenderMindmapSvg | frontend/ai-tutor/ai-tutor-render.js:190 |  |
+| aiTutorRenderNeedKey | frontend/ai-tutor/ai-tutor-modal.js:155 |  |
+| aiTutorRenderPick | frontend/ai-tutor/ai-tutor-modal.js:176 |  |
+| aiTutorRenderPrefCard | frontend/ai-tutor/ai-tutor-settings.js:8 |  |
+| aiTutorRenderPrep | frontend/ai-tutor/ai-tutor-modal.js:289 |  |
+| aiTutorReplyLanguageName | backend/ai-tutor/ai-provider.js:292 |  |
+| aiTutorRunTurn | frontend/ai-tutor/ai-tutor-modal.js:537 |  |
+| aiTutorSaveSettings | backend/ai-tutor/ai-provider.js:41 |  |
+| aiTutorSelectTask | frontend/ai-tutor/ai-tutor-modal.js:210 |  |
+| aiTutorSend | frontend/ai-tutor/ai-tutor-modal.js:512 |  |
+| aiTutorSetHeader | frontend/ai-tutor/ai-tutor-modal.js:112 |  |
+| aiTutorStart | frontend/ai-tutor/ai-tutor-modal.js:393 |  |
+| aiTutorStream | backend/ai-tutor/ai-provider.js:273 |  |
+| aiTutorStreamAnthropic | backend/ai-tutor/ai-provider.js:184 |  |
+| aiTutorStreamOpenAI | backend/ai-tutor/ai-provider.js:241 |  |
+| aiTutorSystemPrompt | frontend/ai-tutor/ai-tutor-modal.js:344 |  |
+| aiTutorTaskText | frontend/ai-tutor/ai-tutor-modal.js:372 |  |
+| aiTutorTextWidth | frontend/ai-tutor/ai-tutor-render.js:181 |  |
+| aiTutorToAnthropicMessages | backend/ai-tutor/ai-provider.js:90 |  |
+| aiTutorToolAction | frontend/ai-tutor/ai-tutor-modal.js:601 |  |
+| aiTutorToOpenAIMessages | backend/ai-tutor/ai-provider.js:113 |  |
+| aiTutorTranscriptMarkdown | frontend/ai-tutor/ai-tutor-modal.js:590 |  |
+| aiTutorUpdateBusyUi | frontend/ai-tutor/ai-tutor-modal.js:506 |  |
 | allCoursesDiscovered | frontend/core/theme-and-bindings.js:133 |  |
 | announcementsData | frontend/core/theme-and-bindings.js:135 |  |
 | appendBackgroundLog | backend/background/background.js:31 |  |
@@ -1232,7 +1615,7 @@ marker, because duplicate names across files matter here.
 | coursesData | frontend/materials/materials-tree.js:286 | dup |
 | coursesData | frontend/materials/materials-tree.js:707 | dup |
 | createCourseTreeShell | backend/sync/login-helpers.js:6 |  |
-| currentLang | frontend/core/i18n.js:1557 |  |
+| currentLang | frontend/core/i18n.js:1638 |  |
 | currentTheme | frontend/core/theme-and-bindings.js:12 |  |
 | currentTimetableLayout | popup/modules/timetable.js:187 |  |
 | debounceSaveCache | frontend/boot/popup-boot-1.js:194 |  |
@@ -1249,12 +1632,12 @@ marker, because duplicate names across files matter here.
 | drawCanvasPrismLogo | frontend/timetable/timetable-export.js:202 |  |
 | duAllCoursesHidden | frontend/due-updates/shared-list.js:521 |  |
 | duArrayToSet | frontend/due-updates/shared-list.js:49 |  |
-| duBindDueDetailEvents | frontend/due-updates/due-view.js:556 |  |
-| duBindDueListEvents | frontend/due-updates/due-view.js:497 |  |
+| duBindDueDetailEvents | frontend/due-updates/due-view.js:559 |  |
+| duBindDueListEvents | frontend/due-updates/due-view.js:500 |  |
 | duBindPageActions | frontend/due-updates/shared-list.js:670 |  |
 | duBindSections | frontend/due-updates/shared-list.js:459 |  |
 | duBindStorageSync | frontend/due-updates/shared-list.js:177 |  |
-| duCaptureDueFocus | frontend/due-updates/due-view.js:580 |  |
+| duCaptureDueFocus | frontend/due-updates/due-view.js:583 |  |
 | duCaptureUpdFocus | frontend/due-updates/updates-view.js:496 |  |
 | duCloseCourseDropdowns | frontend/due-updates/shared-list.js:275 |  |
 | duCourseList | frontend/due-updates/shared-list.js:239 |  |
@@ -1282,12 +1665,12 @@ marker, because duplicate names across files matter here.
 | duParseDueMs | frontend/due-updates/shared-list.js:514 |  |
 | duPrepareDueDescription | frontend/due-updates/due-view.js:234 |  |
 | duRenderCourseDropdown | frontend/due-updates/shared-list.js:315 |  |
-| duRenderDueBody | frontend/due-updates/due-view.js:648 |  |
-| duRenderDueDetail | frontend/due-updates/due-view.js:370 |  |
+| duRenderDueBody | frontend/due-updates/due-view.js:651 |  |
+| duRenderDueDetail | frontend/due-updates/due-view.js:373 |  |
 | duRenderUpdatesBody | frontend/due-updates/updates-view.js:571 |  |
 | duResolveDueOcc | frontend/due-updates/due-view.js:36 |  |
 | duResolveDueUrl | frontend/due-updates/due-view.js:29 |  |
-| duRestoreDueFocus | frontend/due-updates/due-view.js:614 |  |
+| duRestoreDueFocus | frontend/due-updates/due-view.js:617 |  |
 | duRestoreUpdFocus | frontend/due-updates/updates-view.js:533 |  |
 | duSameSet | frontend/due-updates/shared-list.js:109 |  |
 | duSaveState | frontend/due-updates/shared-list.js:186 |  |
@@ -1295,7 +1678,7 @@ marker, because duplicate names across files matter here.
 | duStopDueTicker | frontend/due-updates/shared-list.js:689 |  |
 | duUpdActionsHtml | frontend/due-updates/updates-view.js:215 |  |
 | duUpdApplyBodyResult | frontend/due-updates/updates-view.js:252 |  |
-| duUpdateDueDetailInPlace | frontend/due-updates/due-view.js:345 |  |
+| duUpdateDueDetailInPlace | frontend/due-updates/due-view.js:348 |  |
 | duUpdateRailBadges | frontend/due-updates/shared-list.js:622 |  |
 | duUpdBindDetail | frontend/due-updates/updates-view.js:485 |  |
 | duUpdBindList | frontend/due-updates/updates-view.js:431 |  |
@@ -1376,8 +1759,8 @@ marker, because duplicate names across files matter here.
 | formatDateKeyToShort | popup/modules/utils.js:692 |  |
 | formatDurationMinutes | frontend/timetable/timetable-mode-and-modals.js:142 |  |
 | formatIcsCapsuleName | backend/timetable/timetable-data.js:474 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:985 |  |
-| formatMonthYearHeading | frontend/core/i18n.js:1081 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:1066 |  |
+| formatMonthYearHeading | frontend/core/i18n.js:1162 |  |
 | formatOccTag | frontend/core/helpers.js:42 | dup |
 | formatOccTag | popup/modules/utils.js:96 | dup |
 | formatOccTag | popup/modules/utils.js:694 | dup |
@@ -1440,7 +1823,54 @@ marker, because duplicate names across files matter here.
 | hideLoginPrompt | frontend/boot/popup-boot-6.js:402 |  |
 | hidePageNavControls | frontend/materials/materials-preview.js:845 |  |
 | hidePrivacyConsent | backend/sync/cache-boot.js:14 |  |
-| I18N | frontend/core/i18n.js:1548 |  |
+| homeGridAction | frontend/activities/home-week-grid.js:619 |  |
+| homeGridAddGrips | frontend/activities/home-week-grid.js:544 |  |
+| homeGridAgo | frontend/activities/home-week-grid.js:114 |  |
+| homeGridAlertWhen | frontend/activities/home-week-grid.js:337 |  |
+| homeGridApplyOrder | frontend/activities/home-week-grid.js:556 |  |
+| homeGridBindDrag | frontend/activities/home-week-grid.js:571 |  |
+| homeGridCourses | frontend/activities/home-week-grid.js:194 |  |
+| homeGridDateLabel | frontend/activities/home-week-grid.js:109 |  |
+| homeGridDetailHtml | frontend/activities/home-week-grid.js:501 |  |
+| homeGridDueMs | frontend/activities/home-week-grid.js:123 |  |
+| homeGridEsc | frontend/activities/home-week-grid.js:85 |  |
+| homeGridFindDate | frontend/activities/home-week-grid.js:291 |  |
+| homeGridGridHtml | frontend/activities/home-week-grid.js:447 |  |
+| homeGridHeaderHtml | frontend/activities/home-week-grid.js:412 |  |
+| homeGridIsActiveSurface | frontend/activities/home-week-grid.js:89 |  |
+| homeGridIsNew | frontend/activities/home-week-grid.js:185 |  |
+| homeGridLoadScan | frontend/activities/home-week-grid.js:783 |  |
+| homeGridMaterialsCount | frontend/activities/home-week-grid.js:436 |  |
+| homeGridMount | frontend/activities/home-week-grid.js:704 |  |
+| homeGridNextClassHtml | frontend/activities/home-week-grid.js:422 |  |
+| homeGridNoticeRow | frontend/activities/home-week-grid.js:388 |  |
+| homeGridNotices | frontend/activities/home-week-grid.js:155 |  |
+| homeGridOnClick | frontend/activities/home-week-grid.js:661 |  |
+| homeGridOpenUrl | frontend/activities/home-week-grid.js:103 |  |
+| homeGridRelativeWeekday | frontend/activities/home-week-grid.js:243 |  |
+| homeGridRender | frontend/activities/home-week-grid.js:523 |  |
+| homeGridRenderTicker | frontend/activities/home-week-grid.js:349 |  |
+| homeGridSaveOrder | frontend/activities/home-week-grid.js:566 |  |
+| homeGridScanNotices | frontend/activities/home-week-grid.js:200 |  |
+| homeGridScanStatus | frontend/activities/home-week-grid.js:405 |  |
+| homeGridScheduleRender | frontend/activities/home-week-grid.js:604 |  |
+| homeGridSetOn | frontend/activities/home-week-grid.js:609 |  |
+| homeGridT | frontend/activities/home-week-grid.js:77 |  |
+| homeGridTaskList | frontend/activities/home-week-grid.js:132 |  |
+| homeGridTaskRow | frontend/activities/home-week-grid.js:372 |  |
+| homeGridUpcomingAlerts | frontend/activities/home-week-grid.js:306 |  |
+| homeGridWeek | frontend/activities/home-week-grid.js:93 |  |
+| homeNoticeAbsUrl | backend/fetchers/notice-wide-scan.js:27 |  |
+| homeNoticeHash | backend/fetchers/notice-wide-scan.js:20 |  |
+| homeNoticeIsWeekSection | backend/fetchers/notice-wide-scan.js:52 |  |
+| homeNoticeLoadCache | backend/fetchers/notice-wide-scan.js:248 |  |
+| homeNoticeReadForum | backend/fetchers/notice-wide-scan.js:90 |  |
+| homeNoticeScanAll | backend/fetchers/notice-wide-scan.js:213 |  |
+| homeNoticeScanCourse | backend/fetchers/notice-wide-scan.js:142 |  |
+| homeNoticeSectionBlocks | backend/fetchers/notice-wide-scan.js:67 |  |
+| homeNoticeSections | backend/fetchers/notice-wide-scan.js:34 |  |
+| homeNoticeText | backend/fetchers/notice-wide-scan.js:13 |  |
+| I18N | frontend/core/i18n.js:1629 |  |
 | initAboutModal | frontend/modals/about-search-misc.js:7 |  |
 | initAllGlassSliders | frontend/core/diagnostics-and-rescan.js:177 |  |
 | initCardTooltips | frontend/boot/popup-boot-6.js:1033 |  |
@@ -1687,8 +2117,8 @@ marker, because duplicate names across files matter here.
 | scrollSpineToToday | frontend/activities/timeline-spine.js:208 |  |
 | scrollToToday | frontend/activities/lists-and-timeline.js:1108 |  |
 | sessionSlotKey | backend/background/background.js:91 |  |
-| setAppLanguage | frontend/core/i18n.js:1560 |  |
-| setAppLanguage | frontend/core/i18n.js:1549 |  |
+| setAppLanguage | frontend/core/i18n.js:1641 |  |
+| setAppLanguage | frontend/core/i18n.js:1630 |  |
 | setAppTheme | frontend/core/theme-and-bindings.js:15 |  |
 | setDiagBadge | frontend/core/diagnostics-and-rescan.js:183 |  |
 | setFullTabMode | frontend/surfaces/modes-and-windows.js:225 |  |
@@ -1737,8 +2167,8 @@ marker, because duplicate names across files matter here.
 | syncRailCounts | frontend/activities/course-feed-and-rail.js:1455 |  |
 | syncSingleCourseAttendance | backend/attendance/live-probe.js:248 |  |
 | syncSpineFocalUI | frontend/activities/timeline-spine.js:76 |  |
-| t | frontend/core/i18n.js:976 |  |
-| t | frontend/core/i18n.js:1547 |  |
+| t | frontend/core/i18n.js:1057 |  |
+| t | frontend/core/i18n.js:1628 |  |
 | timetableApplyOnePageScaling | frontend/timetable/timetable-grid.js:48 |  |
 | timetableCleanSingleCourseCode | backend/timetable/timetable-data.js:280 |  |
 | timetableCleanTimetableCourseName | backend/timetable/timetable-data.js:288 |  |
@@ -1761,6 +2191,10 @@ marker, because duplicate names across files matter here.
 | toggleOnePageMode | popup/modules/timetable.js:182 |  |
 | togglePreviewFrameExpand | frontend/materials/materials-preview.js:960 |  |
 | toggleSidebarCalendar | frontend/activities/course-feed-and-rail.js:958 |  |
+| toolbarMenuBuild | frontend/surfaces/toolbar-menu.js:19 |  |
+| toolbarMenuInit | frontend/surfaces/toolbar-menu.js:80 |  |
+| toolbarMenuLabel | frontend/surfaces/toolbar-menu.js:72 |  |
+| toolbarMenuT | frontend/surfaces/toolbar-menu.js:12 |  |
 | updateActiveSpineNode | frontend/activities/timeline-spine.js:123 |  |
 | updateActivitiesFetchProgress | backend/sync/login-watcher-and-progress.js:254 |  |
 | updateAllCounts | popup/modules/materials.js:214 |  |
@@ -1771,14 +2205,14 @@ marker, because duplicate names across files matter here.
 | updateExpandAllButtonState | popup/modules/materials.js:200 |  |
 | updateFullTabHeader | frontend/calendar/academic-semester.js:153 |  |
 | updateGlassTunerTranslations | frontend/preferences/glass-tuner.js:72 |  |
-| updateHeaderTranslations | frontend/core/i18n.js:1381 |  |
+| updateHeaderTranslations | frontend/core/i18n.js:1462 |  |
 | updateHorizontalTracker | frontend/timetable/timetable-grid.js:714 |  |
 | updateIcsCapsuleUI | backend/timetable/timetable-data.js:492 |  |
 | updateInspectorExpandUI | frontend/materials/materials-preview.js:1201 |  |
 | updateKpiCards | backend/sync/refresh.js:377 |  |
 | updateLayoutSwitchUI | frontend/timetable/timetable-grid.js:4 |  |
 | updateLiveTimeTracker | popup/modules/timetable.js:191 |  |
-| updateMaterialsTranslations | frontend/core/i18n.js:1280 |  |
+| updateMaterialsTranslations | frontend/core/i18n.js:1361 |  |
 | updateMiniCalSummaryChip | frontend/activities/course-feed-and-rail.js:1187 |  |
 | updateNavigationUI | popup/pptx_viewer.js:75 |  |
 | updateOnePageButtonUI | frontend/timetable/timetable-grid.js:25 |  |
@@ -1786,10 +2220,10 @@ marker, because duplicate names across files matter here.
 | updateParentCourseCheckbox | popup/modules/materials.js:213 |  |
 | updateParentSectionCheckbox | popup/modules/materials.js:212 |  |
 | updatePreferencesStorageStats | frontend/preferences/preferences-and-consent.js:4 |  |
-| updatePreferencesTranslations | frontend/core/i18n.js:1118 |  |
+| updatePreferencesTranslations | frontend/core/i18n.js:1199 |  |
 | updateSelectAllButtonState | popup/modules/materials.js:199 |  |
 | updateSidebarFileBadge | backend/materials/moodle-files.js:163 |  |
-| updateSidebarLabels | frontend/core/i18n.js:1083 |  |
+| updateSidebarLabels | frontend/core/i18n.js:1164 |  |
 | updateSliderFillPct | frontend/core/diagnostics-and-rescan.js:168 |  |
 | updateSvgLiquidGlassFilter | popup/modules/liquid-glass.js:115 |  |
 | updateSyncButtonProgress | frontend/core/diagnostics-and-rescan.js:60 |  |
@@ -1797,10 +2231,51 @@ marker, because duplicate names across files matter here.
 | updateTimeDurationPreview | frontend/timetable/timetable-mode-and-modals.js:155 |  |
 | updateTimelineFloatingNavButtons | frontend/activities/lists-and-timeline.js:1093 |  |
 | updateTimelineHeaderFromScroll | frontend/activities/lists-and-timeline.js:962 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:998 |  |
-| updateTimetableTranslations | frontend/core/i18n.js:1080 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:1079 |  |
+| updateTimetableTranslations | frontend/core/i18n.js:1161 |  |
 | updateVerticalTracker | frontend/timetable/timetable-grid.js:679 |  |
 | updateWallpaperPrefUi | popup/modules/liquid-glass.js:288 |  |
+| weeklyMatApplyFormatPreference | backend/materials/week-matching.js:193 |  |
+| weeklyMatBindEntryButton | frontend/materials/materials-weekly-download.js:520 |  |
+| weeklyMatBindPrefFolder | frontend/materials/materials-weekly-download.js:108 |  |
+| weeklyMatCanPickFolder | frontend/materials/materials-weekly-download.js:64 |  |
+| weeklyMatClassifyFile | backend/materials/week-matching.js:120 |  |
+| weeklyMatCourses | frontend/materials/materials-weekly-download.js:24 |  |
+| weeklyMatDocBaseName | backend/materials/week-matching.js:183 |  |
+| weeklyMatDocKind | backend/materials/week-matching.js:174 |  |
+| weeklyMatEnsureDialog | frontend/materials/materials-weekly-download.js:164 |  |
+| weeklyMatEnsureFolderPermission | frontend/materials/materials-weekly-download.js:151 |  |
+| weeklyMatExtractDateRange | backend/materials/week-matching.js:83 |  |
+| weeklyMatExtractWeekNumbers | backend/materials/week-matching.js:47 |  |
+| weeklyMatFallbackRoot | frontend/materials/materials-weekly-download.js:403 |  |
+| weeklyMatFetchEntry | frontend/materials/materials-weekly-download.js:440 |  |
+| weeklyMatFileKey | frontend/materials/materials-weekly-download.js:249 |  |
+| weeklyMatFindWeekFiles | backend/materials/week-matching.js:131 |  |
+| weeklyMatFormatDate | frontend/materials/materials-weekly-download.js:261 |  |
+| weeklyMatGetSubdir | frontend/materials/materials-weekly-download.js:416 |  |
+| weeklyMatGetWeekRange | backend/materials/week-matching.js:30 |  |
+| weeklyMatIdbGet | frontend/materials/materials-weekly-download.js:39 |  |
+| weeklyMatIdbOpen | frontend/materials/materials-weekly-download.js:30 |  |
+| weeklyMatIdbSet | frontend/materials/materials-weekly-download.js:52 |  |
+| weeklyMatIsPopupSurface | frontend/materials/materials-weekly-download.js:159 |  |
+| weeklyMatLoadPreferredFormat | backend/materials/week-matching.js:164 |  |
+| weeklyMatMondayOf | backend/materials/week-matching.js:21 |  |
+| weeklyMatOpenDialog | frontend/materials/materials-weekly-download.js:376 |  |
+| weeklyMatPickFolder | frontend/materials/materials-weekly-download.js:69 |  |
+| weeklyMatRenderFolderRow | frontend/materials/materials-weekly-download.js:275 |  |
+| weeklyMatRenderList | frontend/materials/materials-weekly-download.js:302 |  |
+| weeklyMatRenderPrefFolder | frontend/materials/materials-weekly-download.js:79 |  |
+| weeklyMatRenderStaticText | frontend/materials/materials-weekly-download.js:265 |  |
+| weeklyMatResolveYear | backend/materials/week-matching.js:71 |  |
+| weeklyMatRunScan | frontend/materials/materials-weekly-download.js:364 |  |
+| weeklyMatSelectedMatches | frontend/materials/materials-weekly-download.js:257 |  |
+| weeklyMatSetProgress | frontend/materials/materials-weekly-download.js:407 |  |
+| weeklyMatShiftWeek | frontend/materials/materials-weekly-download.js:241 |  |
+| weeklyMatStartDownload | frontend/materials/materials-weekly-download.js:458 |  |
+| weeklyMatT | frontend/materials/materials-weekly-download.js:20 |  |
+| weeklyMatUpdateStartButton | frontend/materials/materials-weekly-download.js:294 |  |
+| weeklyMatVisibleMatches | frontend/materials/materials-weekly-download.js:253 |  |
+| weeklyMatWriteFile | frontend/materials/materials-weekly-download.js:425 |  |
 | wrapCanvasTitle | backend/timetable/timetable-data.js:230 |  |
 | zoomInPreview | frontend/materials/materials-preview.js:946 |  |
 | zoomOutPreview | frontend/materials/materials-preview.js:951 |  |

@@ -1,0 +1,53 @@
+/* "More" menu that holds the less-used header controls (frontend/surfaces/toolbar-menu.js). */
+
+.tb-more-wrap { position: relative; display: inline-flex; }
+.tb-more-btn { display: inline-flex; align-items: center; gap: 4px; }
+.tb-more-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1200;
+  min-width: 210px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: var(--radius-lg, 12px);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-panel, var(--bg-card));
+  box-shadow: var(--shadow-lg);
+}
+.tb-more-panel[hidden] { display: none !important; }
+
+.tb-more-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tb-more-inline { padding: 4px 6px; }
+.tb-more-inline .tb-more-row-label { font: 600 11.5px var(--font-sans); color: var(--text-secondary); }
+.tb-more-inline + .tb-more-action { margin-top: 2px; border-top: 1px solid var(--border-subtle); padding-top: 4px; }
+
+.tb-more-panel .tb-more-action {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0 !important;
+  padding: 7px 8px !important;
+  border: none !important;
+  border-radius: var(--radius-md, 8px);
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font: 600 12px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none !important;
+  height: auto !important;
+}
+.tb-more-panel .tb-more-action:hover { background: var(--bg-card-hover) !important; }
+.tb-more-panel .tb-more-action > span:not(.tb-more-row-label) { display: none !important; }
+.tb-more-panel .tb-more-action svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+/* The glass tuner only exists in glass mode; keep its rule from 30-glass-tuner.css. */
+html:not([data-theme*="glass"]) .tb-more-panel .btn-glass-tune-trigger.tb-more-action { display: none !important; }
+
+/* The full-tab language pill was vertical in the rail; lay it out in a row inside the menu. */
+.tb-more-panel .rail-lang-switcher { flex-direction: row; width: auto; margin: 0; padding: 3px 4px; }
+.tb-more-panel .rail-lang-btn { width: 32px; height: 24px; font-size: 11.5px; }
