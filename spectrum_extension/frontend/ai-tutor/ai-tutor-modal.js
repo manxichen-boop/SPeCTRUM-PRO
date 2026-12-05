@@ -4,6 +4,8 @@
 'use strict';
 
 let aiTutorState = {
+  kind: 'task',           // 'task' (assignment tutoring) | 'review' (test revision, frontend/ai-tutor/ai-review.js)
+  review: null,
   step: 'pick',
   settings: null,
   src: null,
@@ -84,6 +86,7 @@ function aiTutorEnsureDialog() {
           </div>
         </div>
         <div class="ait-header-right">
+          <button type="button" class="ai-usage-ring" id="ait-usage-ring" data-ai-usage-ring></button>
           <span id="ait-model" class="ait-model"></span>
           <button type="button" id="ait-close" class="modal-close-btn" title="Close">✕</button>
         </div>
@@ -105,6 +108,11 @@ function aiTutorClose() {
 
 function aiTutorBack() {
   if (aiTutorState.busy && aiTutorState.abort) aiTutorState.abort.abort();
+  if (aiTutorState.kind === 'review' && typeof aiReviewRenderPrep === 'function') {
+    if (aiTutorState.step === 'chat') aiReviewRenderPrep();
+    else { aiTutorState.kind = 'task'; aiTutorState.src = null; aiTutorState.history = []; aiTutorRenderPick(); }
+    return;
+  }
   if (aiTutorState.step === 'chat') aiTutorRenderPrep();
   else aiTutorRenderPick();
 }
@@ -114,6 +122,7 @@ function aiTutorSetHeader(title, subtitle, showBack) {
   set('ait-title', title);
   set('ait-subtitle', subtitle || '');
   set('ait-model', aiTutorModelLabel(aiTutorState.settings));
+  if (typeof aiUsageRingRefresh === 'function') aiUsageRingRefresh();
   const back = document.getElementById('ait-back');
   if (back) {
     back.textContent = aiT('back');
@@ -208,6 +217,11 @@ function aiTutorRenderPick() {
 // --- Step 2: read the task, review files, choose a mode ------------------------------------------
 
 async function aiTutorSelectTask(src) {
+  if (aiTutorState.kind !== 'task') {
+    aiTutorState.kind = 'task';
+    aiTutorState.review = null;
+    aiTutorState.src = null;
+  }
   if (aiTutorState.src !== src) {
     aiTutorState.src = src;
     aiTutorState.context = null;
@@ -342,6 +356,7 @@ function aiTutorRenderPrep() {
 // --- Prompts --------------------------------------------------------------------------------------
 
 function aiTutorSystemPrompt() {
+  if (aiTutorState.kind === 'review' && typeof aiReviewSystemPrompt === 'function') return aiReviewSystemPrompt();
   return [
     'You are a patient university tutor helping a Universiti Malaya student with a course task posted on SPeCTRUM (the university\'s Moodle). Your goal is that the student learns the material and does the work themselves.',
     '',
@@ -419,12 +434,16 @@ function aiTutorRenderChat() {
   const mode = aiTutorState.history[0] && aiTutorState.history[0].mode;
   aiTutorSetHeader(src.title || aiT('title'), `${src.courseCode || ''} · ${aiTutorModeName(mode)}`, true);
   const body = document.getElementById('ait-body');
-  const chips = [['chipHint', 'chipHintText'], ['chipCheck', 'chipCheckText'], ['chipConcept', 'chipConceptText'], ['chipNext', 'chipNextText']];
+  // { label, text, fill }: fill = put the text in the box for the student to finish instead of sending it.
+  const chips = (aiTutorState.kind === 'review' && typeof aiReviewChips === 'function')
+    ? aiReviewChips()
+    : [['chipHint', 'chipHintText'], ['chipCheck', 'chipCheckText'], ['chipConcept', 'chipConceptText'], ['chipNext', 'chipNextText']]
+      .map(([k, v]) => ({ label: aiT(k), text: aiT(v), fill: v === 'chipCheckText' }));
   body.innerHTML = `
     <div class="ait-chat">
       <div class="ait-messages" id="ait-messages"></div>
       <div class="ait-chips" id="ait-chips">
-        ${chips.map(([k, v]) => `<button type="button" class="ait-chip" data-text-key="${v}">${aiTutorEsc(aiT(k))}</button>`).join('')}
+        ${chips.map((c, i) => `<button type="button" class="ait-chip" data-chip="${i}">${aiTutorEsc(c.label)}</button>`).join('')}
       </div>
       <div class="ait-composer">
         <textarea id="ait-input" class="ait-input ait-textarea" rows="2" placeholder="${aiTutorEsc(aiT('inputPlaceholder'))}"></textarea>
@@ -448,8 +467,9 @@ function aiTutorRenderChat() {
   });
   body.querySelectorAll('.ait-chip').forEach((chip) => {
     chip.onclick = () => {
-      const text = aiT(chip.dataset.textKey);
-      if (chip.dataset.textKey === 'chipCheckText') {
+      const c = chips[Number(chip.dataset.chip)];
+      const text = c.text;
+      if (c.fill) {
         input.value = text;
         input.focus();
       } else if (!aiTutorState.busy) {
@@ -551,7 +571,8 @@ async function aiTutorRunTurn() {
       system: aiTutorSystemPrompt(),
       history: sendHistory,
       effort: mode === 'mindmap' && sendHistory.length === 1 ? 'low' : 'medium',
-      maxTokens: 32000
+      maxTokens: 32000,
+      source: 'tutor'
     }, (full) => {
       reply.text = full;
       const now = Date.now();
@@ -687,6 +708,7 @@ function aiTutorRefreshLanguage() {
   const overlay = document.getElementById('ai-tutor-modal');
   if (overlay && overlay.style.display !== 'none' && !aiTutorState.busy) {
     if (aiTutorState.step === 'pick') aiTutorRenderPick();
+    else if (aiTutorState.step === 'prep' && aiTutorState.kind === 'review' && typeof aiReviewRenderPrep === 'function') aiReviewRenderPrep();
     else if (aiTutorState.step === 'prep') aiTutorRenderPrep();
     else if (aiTutorState.step === 'chat') aiTutorRenderChat();
   }

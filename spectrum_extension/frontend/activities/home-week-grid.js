@@ -15,6 +15,7 @@ const HOME_GRID_I18N = {
     scanNow: 'Scan whole pages', scanning: 'Scanning {done}/{total} · {course}', scannedAgo: 'Scanned {ago}', neverScanned: 'Not scanned yet', loginNeeded: 'Log in to SPeCTRUM to scan', justNow: 'just now', minAgo: '{n} min ago', hAgo: '{n} h ago',
     newBadge: 'NEW', open: 'Open', fromForum: '{name}', fromWeek: 'Week section', fromPage: 'Course page',
     materials: 'Save this week\'s materials', materialsSub: 'Slides & tutorials into Course / Week {n}', materialsFound: '{n} files matched', materialsScan: 'Tap to scan & save',
+    routine: 'Save + notes in one go', saveOnly: 'Save only', status: 'Status', gripTip: 'Drag to move · double-click to switch wide / narrow',
     ai: 'AI Tutor', aiSub: 'Guided help on tasks, slides → notes', aiTask: 'Tutor a task', aiNotes: 'Slides → notes', aiMissing: 'AI feature not installed yet', aiBtn: 'AI',
     nextClass: 'Next class', noClass: 'No more classes today', takeAtt: 'Take attendance',
     tests: 'Tests & exams', testsSub: 'Upcoming', noTests: 'No upcoming tests.',
@@ -32,6 +33,7 @@ const HOME_GRID_I18N = {
     scanNow: '扫描整个课程页', scanning: '扫描中 {done}/{total} · {course}', scannedAgo: '{ago}扫描', neverScanned: '还没扫描过', loginNeeded: '请先登录 SPeCTRUM 再扫描', justNow: '刚刚', minAgo: '{n} 分钟前', hAgo: '{n} 小时前',
     newBadge: '新', open: '打开', fromForum: '{name}', fromWeek: '当周板块', fromPage: '课程页',
     materials: '保存本周资料', materialsSub: '课件和 tutorial 存到 课程/第 {n} 周', materialsFound: '已匹配 {n} 个文件', materialsScan: '点击扫描并保存',
+    routine: '一键本周流程', saveOnly: '只下载', status: '资料状态', gripTip: '拖动换位置 · 双击切换宽 / 窄',
     ai: 'AI 辅导', aiSub: '作业引导辅导 · 课件转笔记', aiTask: '作业辅导', aiNotes: '课件 → 笔记', aiMissing: 'AI 功能还没装好', aiBtn: 'AI',
     nextClass: '下一节课', noClass: '今天没有课了', takeAtt: '签到',
     tests: '测验 & 考试', testsSub: '即将到来', noTests: '没有即将到来的测验。',
@@ -49,6 +51,7 @@ const HOME_GRID_I18N = {
     scanNow: 'Imbas seluruh halaman', scanning: 'Mengimbas {done}/{total} · {course}', scannedAgo: 'Diimbas {ago}', neverScanned: 'Belum diimbas', loginNeeded: 'Log masuk SPeCTRUM untuk mengimbas', justNow: 'baru tadi', minAgo: '{n} min lalu', hAgo: '{n} jam lalu',
     newBadge: 'BARU', open: 'Buka', fromForum: '{name}', fromWeek: 'Seksyen minggu', fromPage: 'Halaman kursus',
     materials: 'Simpan bahan minggu ini', materialsSub: 'Slaid & tutorial ke Kursus / Minggu {n}', materialsFound: '{n} fail sepadan', materialsScan: 'Tekan untuk imbas & simpan',
+    routine: 'Simpan + nota sekali gus', saveOnly: 'Simpan sahaja', status: 'Status', gripTip: 'Seret untuk alih · dwiklik untuk lebar / sempit',
     ai: 'Tutor AI', aiSub: 'Bimbingan tugasan, slaid → nota', aiTask: 'Tutor tugasan', aiNotes: 'Slaid → nota', aiMissing: 'Ciri AI belum dipasang', aiBtn: 'AI',
     nextClass: 'Kelas seterusnya', noClass: 'Tiada kelas lagi hari ini', takeAtt: 'Ambil kehadiran',
     tests: 'Ujian & peperiksaan', testsSub: 'Akan datang', noTests: 'Tiada ujian akan datang.',
@@ -70,9 +73,11 @@ let homeGridState = {
   showElsewhere: false,
   renderTimer: null,
   tileOrder: [],          // saved tile order (data-tile ids), chrome.storage.local homeGridTileOrder
+  tileWidths: {},         // data-tile id -> 'wide' | 'narrow', chrome.storage.local homeGridTileWidths
   dragging: false
 };
 const HOME_GRID_ORDER_KEY = 'homeGridTileOrder';
+const HOME_GRID_WIDTHS_KEY = 'homeGridTileWidths';
 
 function homeGridT(key, params) {
   const lang = (typeof currentLang === 'string' && HOME_GRID_I18N[currentLang]) ? currentLang : 'en';
@@ -92,8 +97,9 @@ function homeGridIsActiveSurface() {
 
 function homeGridWeek() {
   const now = new Date();
-  if (typeof weeklyMatGetWeekRange === 'function') return weeklyMatGetWeekRange(null, now);
   const info = (typeof popupGetUmAcademicInfo === 'function') ? popupGetUmAcademicInfo(now) : { weekNum: 1 };
+  // In a break week the grid still shows this calendar week's dates (labelled "Break").
+  if (typeof weeklyMatGetWeekRange === 'function' && !info.isBreak) return weeklyMatGetWeekRange(null, now);
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
   const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 23, 59, 59, 999);
   const n = parseInt(info.weekNum, 10) || 1;
@@ -307,6 +313,17 @@ function homeGridUpcomingAlerts() {
   const now = new Date();
   const from = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const to = now.getTime() + HOME_ALERT_DAYS * 86400000;
+  // The merged Tests list already dedupes Moodle, announcements and entries added by hand.
+  if (typeof assessMergedList === 'function') {
+    return assessMergedList()
+      .filter((it) => {
+        if (it.ms === null || it.ms < from || it.ms > to) return false;
+        const d = new Date(it.ms);
+        const dateOnly = d.getHours() === 0 && d.getMinutes() === 0;
+        return dateOnly || it.ms >= now.getTime() - 3600000; // drop timed events that ended an hour ago
+      })
+      .map(it => ({ key: it.key, course: it.course, title: it.title, ms: it.ms }));
+  }
   const out = new Map();
   const add = (course, title, ms) => {
     if (!Number.isFinite(ms) || ms < from || ms > to) return;
@@ -395,7 +412,7 @@ function homeGridNoticeRow(n) {
   return `<div class="home-row home-notice-row" data-notice-id="${homeGridEsc(n.id)}">
     <span class="home-row-chip">${homeGridEsc(n.courseCode || '')}</span>
     <div class="home-row-main">
-      <div class="home-row-title">${homeGridIsNew(n) ? `<span class="home-new">${homeGridEsc(homeGridT('newBadge'))}</span>` : ''}${homeGridEsc(n.title || '')}</div>
+      <div class="home-row-title">${homeGridIsNew(n) ? `<span class="home-new">${homeGridEsc(homeGridT('newBadge'))}</span>` : ''}${homeGridEsc(n.title || '')}${typeof assessHubNoticeTag === 'function' ? assessHubNoticeTag(n.id) : ''}</div>
       <div class="home-row-meta">${homeGridEsc(from)}${when ? ` · ${homeGridEsc(when)}` : ''}</div>
       ${body}
     </div>
@@ -414,7 +431,7 @@ function homeGridHeaderHtml(week) {
   const lang = currentLang === 'zh' ? 'zh-CN' : (currentLang === 'bm' ? 'ms-MY' : 'en-GB');
   const fmt = d => d.toLocaleDateString(lang, { day: 'numeric', month: 'short' });
   return `<div class="home-week-header">
-    <div class="home-week-title">${homeGridEsc(homeGridT('week', { n: week.weekNum }))}</div>
+    <div class="home-week-title">${info && info.isBreak ? `${homeGridEsc(homeGridT('semBreak'))} <span class="home-week-break-after">· ${homeGridEsc(homeGridT('week', { n: week.weekNum }))} ✓</span>` : homeGridEsc(homeGridT('week', { n: week.weekNum }))}</div>
     <div class="home-week-sub">${info && info.semName ? `${homeGridEsc(info.semName)} · ` : ''}${homeGridEsc(fmt(week.start))} – ${homeGridEsc(fmt(week.end))}</div>
   </div>`;
 }
@@ -457,7 +474,10 @@ function homeGridGridHtml() {
 
   const taskPreview = preview(tasks.map(x => `<span class="home-mini-chip">${homeGridEsc(x.a.courseCode || '')}</span>${homeGridEsc(x.a.title || '')}<em>${homeGridEsc(homeGridDateLabel(x.dueMs))}</em>`), 4);
   const noticePreview = preview(noticeTop.map(n => `<span class="home-mini-chip">${homeGridEsc(n.courseCode || '')}</span>${homeGridEsc(n.title || '')}`), 3);
-  const testPreview = preview(tests.map(x => `<span class="home-mini-chip">${homeGridEsc(x.a.courseCode || '')}</span>${homeGridEsc(x.a.title || '')}<em>${homeGridEsc(homeGridDateLabel(x.dueMs))}</em>`), 2);
+  // Tests tile: the merged list (Moodle + announcements + added by hand) when the hub is loaded.
+  const hub = typeof assessHubPreviewHtml === 'function' ? assessHubPreviewHtml(3) : null;
+  const testCount = hub ? hub.count : tests.length;
+  const testPreview = hub ? hub.html : preview(tests.map(x => `<span class="home-mini-chip">${homeGridEsc(x.a.courseCode || '')}</span>${homeGridEsc(x.a.title || '')}<em>${homeGridEsc(homeGridDateLabel(x.dueMs))}</em>`), 2);
 
   return `${homeGridHeaderHtml(week)}
   <div class="home-tiles">
@@ -475,6 +495,7 @@ function homeGridGridHtml() {
       <div class="home-tile-head"><span class="home-tile-icon">📥</span><span class="home-tile-name">${homeGridEsc(homeGridT('materials'))}</span></div>
       <div class="home-tile-desc">${homeGridEsc(homeGridT('materialsSub', { n: String(week.weekNum).padStart(2, '0') }))}</div>
       <div class="home-tile-foot">${homeGridEsc(matCount === null ? homeGridT('materialsScan') : homeGridT('materialsFound', { n: matCount }))}</div>
+      ${typeof weeklyRoutineOpen === 'function' ? `<div class="home-tile-btns"><button type="button" class="home-tile-btn home-tile-btn-primary" data-home-action="routine">⚡ ${homeGridEsc(homeGridT('routine'))}</button><button type="button" class="home-tile-btn" data-home-action="materials">${homeGridEsc(homeGridT('saveOnly'))}</button>${typeof matStatusOpen === 'function' ? `<button type="button" class="home-tile-btn" data-home-action="mat-status">📊 ${homeGridEsc(homeGridT('status'))}</button>` : ''}</div>` : ''}
     </section>
     <section class="home-tile home-tile-ai" data-tile="ai" draggable="true" ${aiReady ? 'data-home-action="ai"' : ''} tabindex="0">
       <div class="home-tile-head"><span class="home-tile-icon">✨</span><span class="home-tile-name">${homeGridEsc(homeGridT('ai'))}</span></div>
@@ -486,8 +507,8 @@ function homeGridGridHtml() {
       ${homeGridNextClassHtml()}
     </section>
     <section class="home-tile home-tile-tests" data-tile="tests" draggable="true" data-home-open="tests" tabindex="0">
-      <div class="home-tile-head"><span class="home-tile-icon">🧪</span><span class="home-tile-name">${homeGridEsc(homeGridT('tests'))}</span><span class="home-tile-count">${tests.length}</span></div>
-      ${tests.length ? `<ul class="home-mini-list">${testPreview}</ul>` : `<div class="home-empty">${homeGridEsc(homeGridT('noTests'))}</div>`}
+      <div class="home-tile-head"><span class="home-tile-icon">🧪</span><span class="home-tile-name">${homeGridEsc(homeGridT('tests'))}</span><span class="home-tile-count">${testCount}</span></div>
+      ${testCount ? `<ul class="home-mini-list">${testPreview}</ul>` : `<div class="home-empty">${homeGridEsc(homeGridT('noTests'))}</div>`}
     </section>
     <div class="home-shortcuts" data-tile="shortcuts" draggable="true">
       <button type="button" class="home-shortcut" data-home-action="timetable">🗓️<span>${homeGridEsc(homeGridT('timetable'))}</span></button>
@@ -501,6 +522,9 @@ function homeGridGridHtml() {
 function homeGridDetailHtml(view) {
   const head = title => `<div class="home-detail-head"><button type="button" class="home-back-btn" data-home-open="grid">${homeGridEsc(homeGridT('backGrid'))}</button><span class="home-detail-title">${homeGridEsc(title)}</span></div>`;
   const group = (label, rows) => rows.length ? `<div class="home-group-label">${homeGridEsc(label)} · ${rows.length}</div>${rows.join('')}` : '';
+  if (view === 'tests' && typeof assessHubDetailHtml === 'function') {
+    return `${head(homeGridT('tests'))}${assessHubDetailHtml()}`;
+  }
   if (view === 'tasks' || view === 'tests') {
     const list = homeGridTaskList(view);
     const empty = `<div class="home-empty">${homeGridEsc(homeGridT(view === 'tasks' ? 'noTasks' : 'noTests'))}</div>`;
@@ -547,6 +571,7 @@ function homeGridAddGrips(box) {
     const grip = document.createElement('span');
     grip.className = 'home-grip';
     grip.innerHTML = HOME_GRID_GRIP_SVG;
+    grip.title = homeGridT('gripTip');
     const head = tile.querySelector('.home-tile-head');
     if (head) head.appendChild(grip);
     else { grip.classList.add('home-grip-float'); tile.appendChild(grip); }
@@ -556,11 +581,39 @@ function homeGridAddGrips(box) {
 function homeGridApplyOrder(root) {
   const box = root.querySelector('.home-tiles');
   if (box) homeGridAddGrips(box);
+  if (box) homeGridApplyWidths(box);
   if (!box || !homeGridState.tileOrder.length) return;
   const rank = id => { const i = homeGridState.tileOrder.indexOf(id); return i < 0 ? 999 : i; };
   Array.from(box.querySelectorAll(':scope > [data-tile]'))
     .sort((a, b) => rank(a.dataset.tile) - rank(b.dataset.tile))
     .forEach(el => box.appendChild(el));
+}
+
+// Wide = full row, narrow = half row. Tiles remember the user's choice; the rest keep their default.
+function homeGridApplyWidths(box) {
+  box.querySelectorAll(':scope > .home-tile[data-tile]').forEach((tile) => {
+    if (!tile.dataset.defaultWide) tile.dataset.defaultWide = tile.classList.contains('home-tile-wide') ? '1' : '0';
+    const pref = homeGridState.tileWidths[tile.dataset.tile];
+    const wide = pref ? pref === 'wide' : tile.dataset.defaultWide === '1';
+    tile.classList.toggle('home-tile-wide', wide);
+  });
+}
+
+function homeGridToggleWidth(tile) {
+  if (!tile || !tile.classList.contains('home-tile')) return;
+  const wide = !tile.classList.contains('home-tile-wide');
+  homeGridState.tileWidths[tile.dataset.tile] = wide ? 'wide' : 'narrow';
+  tile.classList.toggle('home-tile-wide', wide);
+  try { chrome.storage.local.set({ [HOME_GRID_WIDTHS_KEY]: homeGridState.tileWidths }); } catch (e) {}
+}
+
+// "Restore default layout" in the More menu: original tile order and widths.
+function homeGridResetLayout() {
+  homeGridState.tileOrder = [];
+  homeGridState.tileWidths = {};
+  try { chrome.storage.local.remove([HOME_GRID_ORDER_KEY, HOME_GRID_WIDTHS_KEY]); } catch (e) {}
+  homeGridState.view = 'grid';
+  homeGridRender();
 }
 
 function homeGridSaveOrder(box) {
@@ -616,7 +669,7 @@ function homeGridSetOn(on) {
 
 // --- Actions --------------------------------------------------------------------------------------
 
-function homeGridAction(action) {
+function homeGridAction(action, el) {
   switch (action) {
     case 'materials':
       if (typeof weeklyMatOpenDialog === 'function') weeklyMatOpenDialog();
@@ -626,6 +679,12 @@ function homeGridAction(action) {
       break;
     case 'ai-notes':
       if (typeof aiNotesOpen === 'function') aiNotesOpen();
+      break;
+    case 'routine':
+      if (typeof weeklyRoutineOpen === 'function') weeklyRoutineOpen();
+      break;
+    case 'mat-status':
+      if (typeof matStatusOpen === 'function') matStatusOpen();
       break;
     case 'attendance': {
       const btn = document.getElementById('btn-hero-attendance');
@@ -654,6 +713,7 @@ function homeGridAction(action) {
       homeGridRender();
       break;
     default:
+      if (action.startsWith('assess-') && typeof assessHubAction === 'function') assessHubAction(action, el);
       break;
   }
 }
@@ -665,7 +725,7 @@ function homeGridOnClick(e) {
   const actionEl = t.closest('[data-home-action]');
   if (actionEl) {
     e.stopPropagation();
-    homeGridAction(actionEl.getAttribute('data-home-action'));
+    homeGridAction(actionEl.getAttribute('data-home-action'), actionEl);
     return;
   }
   const openEl = t.closest('[data-home-open]');
@@ -713,13 +773,19 @@ function homeGridMount() {
   root.id = 'home-week-grid';
   root.className = 'home-week-grid';
   root.addEventListener('click', homeGridOnClick);
+  root.addEventListener('dblclick', (e) => {
+    const grip = e.target.closest && e.target.closest('.home-grip');
+    if (!grip) return;
+    e.preventDefault();
+    e.stopPropagation();
+    homeGridToggleWidth(grip.closest('.home-tiles > [data-tile]'));
+  });
   homeGridBindDrag(root);
   try {
-    chrome.storage.local.get([HOME_GRID_ORDER_KEY], (r) => {
-      if (Array.isArray(r && r[HOME_GRID_ORDER_KEY])) {
-        homeGridState.tileOrder = r[HOME_GRID_ORDER_KEY];
-        homeGridRender();
-      }
+    chrome.storage.local.get([HOME_GRID_ORDER_KEY, HOME_GRID_WIDTHS_KEY], (r) => {
+      if (Array.isArray(r && r[HOME_GRID_ORDER_KEY])) homeGridState.tileOrder = r[HOME_GRID_ORDER_KEY];
+      if (r && r[HOME_GRID_WIDTHS_KEY] && typeof r[HOME_GRID_WIDTHS_KEY] === 'object') homeGridState.tileWidths = r[HOME_GRID_WIDTHS_KEY];
+      homeGridRender();
     });
   } catch (e) {}
   root.addEventListener('keydown', (e) => {

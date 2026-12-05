@@ -19,6 +19,60 @@
     }
   }
 
+  // Monday 00:00 (local) of the week containing d.
+  function popupMondayOfDate(d) {
+    const m = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
+    return m;
+  }
+
+  // Break weeks after semStart, as a sorted list of Monday timestamps. Each break is { start: 'YYYY-MM-DD', weeks: n }.
+  function popupBreakMondays(semStart) {
+    const list = (typeof semCalibration === 'object' && semCalibration && Array.isArray(semCalibration.breaks)) ? semCalibration.breaks : [];
+    const startMon = popupMondayOfDate(semStart).getTime();
+    const out = new Set();
+    list.forEach((b) => {
+      const first = new Date(String(b && b.start || '').trim() + 'T00:00:00');
+      if (isNaN(first.getTime())) return;
+      const weeks = Math.max(1, Math.min(4, parseInt(b.weeks, 10) || 1));
+      const mon = popupMondayOfDate(first);
+      for (let i = 0; i < weeks; i++) {
+        const t = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i * 7).getTime();
+        if (t >= startMon && t - startMon < 30 * 7 * 86400000) out.add(t);
+      }
+    });
+    return Array.from(out).sort((a, b) => a - b);
+  }
+
+  // Calendar weeks since semStart minus the break weeks before d. During a break the previous
+  // teaching week is returned with isBreak = true.
+  function popupTeachingWeekOf(d, semStart) {
+    const mon = popupMondayOfDate(d).getTime();
+    const startMon = popupMondayOfDate(semStart).getTime();
+    if (mon < startMon) return { weekNum: 1, isBreak: false };
+    const raw = Math.round((mon - startMon) / (7 * 86400000)); // 0-based calendar week
+    const breaks = popupBreakMondays(semStart);
+    const before = breaks.filter(t => t < mon).length;
+    const isBreak = breaks.includes(mon);
+    const n = raw - before + 1;
+    return { weekNum: isBreak ? Math.max(1, n - 1) : n, isBreak };
+  }
+
+  // Monday of teaching week n of the semester that contains ref (breaks skipped).
+  function popupTeachingWeekMonday(n, ref = new Date()) {
+    const info = popupGetUmAcademicInfo(ref);
+    const startMon = popupMondayOfDate(info.semStart);
+    const breaks = popupBreakMondays(info.semStart);
+    let count = 0;
+    for (let i = 0; i < 40; i++) {
+      const mon = new Date(startMon.getFullYear(), startMon.getMonth(), startMon.getDate() + i * 7);
+      if (breaks.includes(mon.getTime())) continue;
+      count++;
+      if (count === n) return mon;
+    }
+    return new Date(startMon.getFullYear(), startMon.getMonth(), startMon.getDate() + (n - 1) * 7);
+  }
+
   function popupGetUmAcademicInfo(date = new Date()) {
     const d = (date instanceof Date && !isNaN(date.getTime())) ? date : new Date();
     const year = d.getFullYear();
@@ -56,8 +110,12 @@
       semType = 'SEM II';
       acYearStart = year - 1;
       acYearEnd = year;
+      if (typeof semCalibration === 'object' && semCalibration && semCalibration.sem2Start) {
+        const parsed = new Date(String(semCalibration.sem2Start).trim() + 'T00:00:00');
+        if (!isNaN(parsed.getTime())) startDate = parsed;
+      }
       // Start of Sem 2: First Monday of April
-      startDate = popupGetAcademicMonday(acYearEnd, 3, 'first');
+      if (!startDate) startDate = popupGetAcademicMonday(acYearEnd, 3, 'first');
     } else {
       // Month 8 (August): Special Term / Inter-Semester Break
       semType = 'SPECIAL SEM';
@@ -67,13 +125,10 @@
       startDate = popupGetAcademicMonday(acYearEnd, 7, 'first');
     }
 
-    const msPerWeek = 7 * 24 * 3600 * 1000;
-    let weekNum = 1;
-    if (d >= startDate) {
-      weekNum = Math.floor((d.getTime() - startDate.getTime()) / msPerWeek) + 1;
-    } else {
-      weekNum = 1;
-    }
+    // Teaching weeks skip the mid-semester break weeks set in Preferences (semCalibration.breaks).
+    const teach = popupTeachingWeekOf(d, startDate);
+    let weekNum = teach.weekNum;
+    const isBreak = teach.isBreak;
 
     // Cap to realistic semester lengths (18 weeks for Sem 1/2, 8 weeks for Special Sem)
     const maxWeeks = (semType === 'SPECIAL SEM') ? 8 : 18;
@@ -88,7 +143,9 @@
       semType,
       acYearStr,
       weekNum: padWeek,
-      weekPill: `${semType} · WK ${padWeek}`,
+      isBreak,
+      semStart: startDate,
+      weekPill: isBreak ? `${semType} · BREAK` : `${semType} · WK ${padWeek}`,
       clockStr: `${d.toISOString().slice(0, 10)} · WK ${padWeek}`,
       monthYearStr: d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase()
     };

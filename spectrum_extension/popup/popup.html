@@ -884,7 +884,12 @@
               <button type="button" id="btn-reset-sem-start" class="pref-wireframe-btn" title="Reset to official UM default (5 Oct 2026)">Reset</button>
             </div>
           </div>
+          <!-- Semester 2 start + mid-semester breaks (rendered by frontend/preferences/semester-calibration.js) -->
+          <div id="sem-calibration-extra"></div>
         </div>
+
+        <!-- CARD 2-R: DEADLINE REMINDERS (rendered by frontend/preferences/deadline-reminders-ui.js) -->
+        <div class="pref-card" id="group-deadline-reminders"></div>
 
         <!-- CARD 2A: WEEKLY MATERIALS SAVE FOLDER -->
         <div class="pref-card" id="group-weekly-folder">
@@ -920,6 +925,9 @@
             </select>
           </div>
         </div>
+
+        <!-- CARD 2A-F: COURSE FOLDERS (rendered by frontend/preferences/course-folders-ui.js) -->
+        <div class="pref-card" id="group-course-folders"></div>
 
         <!-- CARD 2A-AI: AI TUTOR (rendered by frontend/ai-tutor/ai-tutor-settings.js) -->
         <div class="pref-card" id="group-ai-tutor"></div>
@@ -2188,8 +2196,12 @@
   <script src="../frontend/materials/materials-preview.js"></script>
   <script src="../frontend/materials/materials-download-and-filters.js"></script>
   <script src="../frontend/materials/materials-weekly-download.js"></script>
+  <script src="../frontend/materials/weekly-routine.js"></script>
+  <script src="../frontend/materials/material-status-ui.js"></script>
   <script src="../backend/materials/file-utils.js"></script>
   <script src="../backend/materials/week-matching.js"></script>
+  <script src="../backend/materials/course-folders.js"></script>
+  <script src="../backend/materials/material-status.js"></script>
   <script src="modules/materials.js"></script>
   <script src="modules/liquid-glass.js"></script>
   <script src="../frontend/core/csp-diagnostics.js"></script>
@@ -2209,14 +2221,20 @@
   <script src="../frontend/activities/tabs-sort-and-date-range.js"></script>
   <script src="../frontend/preferences/auto-attendance-ui.js"></script>
   <script src="../frontend/preferences/preferences-and-consent.js"></script>
+  <script src="../frontend/preferences/semester-calibration.js"></script>
+  <script src="../frontend/preferences/deadline-reminders-ui.js"></script>
+  <script src="../frontend/preferences/course-folders-ui.js"></script>
   <script src="../backend/sync/cache-boot.js"></script>
   <script src="../frontend/activities/lists-and-timeline.js"></script>
   <script src="../frontend/activities/lists-and-timeline-2.js"></script>
   <script src="../frontend/activities/home-week-grid.js"></script>
+  <script src="../frontend/activities/assessment-hub.js"></script>
   <script src="../frontend/calendar/calendar-and-full-list.js"></script>
   <script src="../backend/sync/login-helpers.js"></script>
   <script src="../backend/sync/login-watcher-and-progress.js"></script>
   <script src="../backend/sync/refresh.js"></script>
+  <script src="../backend/sync/deadline-reminder-queue.js"></script>
+  <script src="../backend/sync/assessment-merge.js"></script>
   <script src="../backend/attendance/live-probe.js"></script>
   <script src="../backend/attendance/auto-take-and-submit.js"></script>
   <script src="../frontend/modals/occ-setup.js"></script>
@@ -2231,11 +2249,15 @@
   <script src="../backend/ai-tutor/ai-provider.js"></script>
   <script src="../backend/ai-tutor/assignment-context.js"></script>
   <script src="../backend/ai-tutor/notes-folder.js"></script>
+  <script src="../backend/ai-tutor/ai-usage.js"></script>
+  <script src="../backend/ai-tutor/review-scope.js"></script>
   <script src="../frontend/ai-tutor/ai-tutor-i18n.js"></script>
   <script src="../frontend/ai-tutor/ai-tutor-render.js"></script>
   <script src="../frontend/ai-tutor/ai-tutor-modal.js"></script>
   <script src="../frontend/ai-tutor/slide-notes.js"></script>
+  <script src="../frontend/ai-tutor/ai-review.js"></script>
   <script src="../frontend/ai-tutor/ai-tutor-settings.js"></script>
+  <script src="../frontend/ai-tutor/ai-usage-ring.js"></script>
   <script src="../frontend/boot/popup-boot-1.js"></script>
   <script src="../frontend/boot/popup-boot-2.js"></script>
   <script src="../frontend/boot/popup-boot-3.js"></script>

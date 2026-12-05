@@ -87,6 +87,7 @@ function aiNotesEnsureDialog() {
           <div id="ain-sub" class="ait-sub"></div>
         </div>
         <div class="ait-header-right">
+          <button type="button" class="ai-usage-ring" id="ain-usage-ring" data-ai-usage-ring></button>
           <span id="ain-model" class="ait-model"></span>
           <button type="button" id="ain-close" class="modal-close-btn" title="Close">✕</button>
         </div>
@@ -154,6 +155,7 @@ async function aiNotesOpen() {
   set('ain-title', aiT('notesTitle'));
   set('ain-sub', aiT('notesHint'));
   set('ain-model', aiTutorModelLabel(aiTutorState.settings));
+  if (typeof aiUsageRingRefresh === 'function') aiUsageRingRefresh();
   document.getElementById('ain-search').placeholder = aiT('search');
   set('ain-status', aiTutorHasKey(aiTutorState.settings) ? '' : aiT('needKey'));
   aiNotesRenderList();
@@ -273,6 +275,37 @@ function aiNotesSystemPrompt() {
   ].join('\n');
 }
 
+// One slide file -> one Markdown note in the notes folder. x: { f, course, section }.
+// prefetched: optional { blob, filename } already downloaded (the weekly routine passes it).
+// onPhase('start' | 'writing', chars). Returns { path, where, markdown }.
+async function aiNotesGenerateOne(settings, dir, x, prefetched, onPhase, signal) {
+  const phase = typeof onPhase === 'function' ? onPhase : () => {};
+  const got = prefetched || await materialsFetchFileWithRedirect(x.f.url, x.f.title, ['.pdf', '.pptx', '.ppt', '.docx', '.doc']);
+  if (!got) throw new Error(aiT('reason_download'));
+  const part = await aiTutorFileToPart(got.blob, got.filename);
+  if (part.kind === 'skip') throw new Error(aiT('reason_' + part.reason));
+  await aiTutorFitPdfBudget([part]);
+  phase('start', 0);
+  const courseLabel = `${x.course.code || ''} ${x.course.title || ''}`.trim();
+  const res = await aiTutorStream(settings, {
+    system: aiNotesSystemPrompt(),
+    history: [{
+      role: 'user',
+      parts: [part, { kind: 'text', text: `Course: ${courseLabel}\nSection: ${(x.section && x.section.name) || ''}\nFile: ${got.filename}\n\nTurn these slides into study notes.` }]
+    }],
+    effort: 'medium',
+    maxTokens: 64000,
+    source: 'notes'
+  }, (full) => phase('writing', full.length), signal);
+  if (res.stopReason === 'refusal') throw new Error(aiT('refusal'));
+  let md = res.text.replace(/^\s*```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/, '$1');
+  if (res.stopReason === 'max_tokens' || res.stopReason === 'length') md += `\n\n${aiT('cutOff')}\n`;
+  const base = got.filename.replace(/\.[a-z0-9]{2,5}$/i, '');
+  const saved = await aiNotesSaveMarkdown(dir, x.course.code || courseLabel, base, md);
+  if (typeof matStatusRecordNote === 'function') matStatusRecordNote(base, saved.path);
+  return { path: saved.path, where: saved.where, markdown: md };
+}
+
 async function aiNotesGenerate() {
   const s = aiTutorState.settings;
   if (!aiTutorHasKey(s)) return;
@@ -294,34 +327,14 @@ async function aiNotesGenerate() {
     aiNotesState.results[i] = r;
     aiNotesRenderList();
     try {
-      const got = await materialsFetchFileWithRedirect(x.f.url, x.f.title, ['.pdf', '.pptx', '.ppt', '.docx', '.doc']);
-      if (!got) throw new Error(aiT('reason_download'));
-      const part = await aiTutorFileToPart(got.blob, got.filename);
-      if (part.kind === 'skip') throw new Error(aiT('reason_' + part.reason));
-      await aiTutorFitPdfBudget([part]);
-      r.text = aiT('notesWorking');
-      aiNotesRenderList();
-      const courseLabel = `${x.course.code || ''} ${x.course.title || ''}`.trim();
-      const res = await aiTutorStream(s, {
-        system: aiNotesSystemPrompt(),
-        history: [{
-          role: 'user',
-          parts: [part, { kind: 'text', text: `Course: ${courseLabel}\nSection: ${x.section.name || ''}\nFile: ${got.filename}\n\nTurn these slides into study notes.` }]
-        }],
-        effort: 'medium',
-        maxTokens: 64000
-      }, (full) => {
-        r.text = `${aiT('notesWorking')} ${full.length.toLocaleString()} chars`;
+      const saved = await aiNotesGenerateOne(s, dir, x, null, (phase, chars) => {
+        r.text = phase === 'writing' ? `${aiT('notesWorking')} ${chars.toLocaleString()} chars` : aiT('notesWorking');
+        if (phase === 'start') { aiNotesRenderList(); return; }
         const el = document.querySelector(`#ain-list input[data-i="${i}"]`);
         const st = el && el.closest('.ain-file-wrap') && el.closest('.ain-file-wrap').querySelector('.ait-st-loading');
         if (st) st.textContent = r.text;
       }, signal);
-      if (res.stopReason === 'refusal') throw new Error(aiT('refusal'));
-      let md = res.text.replace(/^\s*```(?:markdown|md)?\s*\n([\s\S]*?)\n```\s*$/, '$1');
-      if (res.stopReason === 'max_tokens' || res.stopReason === 'length') md += `\n\n${aiT('cutOff')}\n`;
-      const base = got.filename.replace(/\.[a-z0-9]{2,5}$/i, '');
-      const saved = await aiNotesSaveMarkdown(dir, x.course.code || courseLabel, base, md);
-      Object.assign(r, { state: 'done', path: saved.path, where: saved.where, markdown: md });
+      Object.assign(r, { state: 'done', path: saved.path, where: saved.where, markdown: saved.markdown });
       ok++;
     } catch (e) {
       r.state = 'error';

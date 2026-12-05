@@ -35,8 +35,15 @@
       }
     } catch (e) {}
     const target = (Number.isFinite(weekNum) && weekNum > 0) ? weekNum : currentWeek;
-    const start = weeklyMatMondayOf(today);
-    start.setDate(start.getDate() + (target - currentWeek) * 7);
+    let start = null;
+    // Skips the mid-semester break weeks set in Preferences.
+    if (typeof popupTeachingWeekMonday === 'function') {
+      try { start = popupTeachingWeekMonday(target, today); } catch (e) { start = null; }
+    }
+    if (!start) {
+      start = weeklyMatMondayOf(today);
+      start.setDate(start.getDate() + (target - currentWeek) * 7);
+    }
     const end = new Date(start);
     end.setDate(end.getDate() + 6);
     end.setHours(23, 59, 59, 999);

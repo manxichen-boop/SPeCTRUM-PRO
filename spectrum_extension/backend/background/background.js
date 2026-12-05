@@ -58,10 +58,12 @@ async function appendBackgroundLog(category, message, details = null) {
 chrome.runtime.onInstalled.addListener(async (details) => {
   console.log('[SPeCTRUM Pro] Extension installed/updated:', details.reason);
   await setupAlarm(true);
+  await scheduleDeadlineReminders();
 });
 
 chrome.runtime.onStartup.addListener(async () => {
   await setupAlarm(true);
+  await scheduleDeadlineReminders();
 });
 
 // ---------------------------------------------------------------------------
@@ -306,6 +308,10 @@ setupAlarm(false);
 
 // Alarm listener: run one check, then re-arm for the next deadline.
 chrome.alarms.onAlarm.addListener(async (alarm) => {
+  if (alarm.name.startsWith(DEADLINE_REMINDER_ALARM_PREFIX)) {
+    await fireDeadlineReminder(alarm.name);
+    return;
+  }
   if (alarm.name !== ALARM_NAME) return;
   console.log('[SPeCTRUM Pro] Deadline reached: running background attendance check...');
   try {
@@ -323,6 +329,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
 let rescheduleTimer = null;
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
+  if (changes.deadlineReminderQueue || changes.deadlineReminderSettings) scheduleDeadlineReminders();
   if (!changes.cachedAttendances && !changes.autoAttendanceEnabled && !changes.autoAttendanceInterval) return;
   if (rescheduleTimer) clearTimeout(rescheduleTimer);
   rescheduleTimer = setTimeout(() => {
@@ -362,6 +369,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'LOG_EVENT') {
     appendBackgroundLog(message.category || 'General', message.message || '', message.details || null)
       .then(() => sendResponse({ success: true }));
+    return true;
+  }
+  if (message.type === 'DEADLINE_REMINDER_TEST') {
+    showDesktopNotification(`deadline_test_${Date.now()}`, message.title || 'SPeCTRUM Pro', message.message || 'Test');
+    sendResponse({ success: true });
     return true;
   }
   if (message.type === 'UPDATE_ALARM_SETTINGS') {
@@ -556,7 +568,17 @@ async function handleFormAttendanceSubmit(formAction, fields, takeUrl) {
 }
 
 // Notification click handler
-chrome.notifications.onClicked.addListener((notificationId) => {
+chrome.notifications.onClicked.addListener(async (notificationId) => {
+  if (notificationId.startsWith('deadline_') && !notificationId.startsWith('deadline_test_')) {
+    try {
+      const { deadlineReminderQueue: queue } = await chrome.storage.local.get({ deadlineReminderQueue: [] });
+      const item = (queue || []).find(q => `deadline_${q.id}` === notificationId);
+      const url = item && /^https:\/\/spectrum\.um\.edu\.my\//.test(item.url || '') ? item.url : chrome.runtime.getURL('popup/popup.html?mode=full&tab=tab-activities');
+      chrome.tabs.create({ url });
+      chrome.notifications.clear(notificationId);
+    } catch (e) {}
+    return;
+  }
   if (notificationId.startsWith('attendance_')) {
     chrome.tabs.create({ url: chrome.runtime.getURL('popup/popup.html?mode=full&tab=tab-activities&sub=attendance') });
   }
@@ -1405,5 +1427,100 @@ function showDesktopNotification(id, title, message) {
     });
   } catch (e) {
     console.log('[SPeCTRUM Pro] Notification notice:', e?.message || e);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Deadline reminders
+// ---------------------------------------------------------------------------
+// The popup stores the upcoming unsubmitted assignments / quizzes as `deadlineReminderQueue`
+// (backend/sync/deadline-reminder-queue.js). One alarm per item and lead time; each reminder is
+// shown once (keys kept in `deadlineReminderSent`). A reminder missed while Chrome was closed or
+// asleep is shown on the next schedule pass if the deadline has not passed yet.
+const DEADLINE_REMINDER_ALARM_PREFIX = 'dlrem|';
+const DEADLINE_REMINDER_TEXT = {
+  en: { soon: 'Due in {h}', hours: '{n} h', mins: '{n} min', test: 'Quiz', assignment: 'Assignment', at: 'Deadline {when}' },
+  zh: { soon: '还有 {h}截止', hours: '{n} 小时', mins: '{n} 分钟', test: '小测', assignment: '作业', at: '截止 {when}' },
+  bm: { soon: 'Tamat dalam {h}', hours: '{n} jam', mins: '{n} min', test: 'Kuiz', assignment: 'Tugasan', at: 'Tarikh akhir {when}' }
+};
+
+async function deadlineReminderState() {
+  const r = await chrome.storage.local.get({
+    deadlineReminderQueue: [],
+    deadlineReminderSettings: { enabled: true, leads: [24, 3] },
+    deadlineReminderSent: [],
+    appLanguage: 'en'
+  });
+  const settings = Object.assign({ enabled: true, leads: [24, 3] }, r.deadlineReminderSettings || {});
+  if (!Array.isArray(settings.leads)) settings.leads = [24, 3];
+  return {
+    queue: Array.isArray(r.deadlineReminderQueue) ? r.deadlineReminderQueue : [],
+    settings,
+    sent: new Set(Array.isArray(r.deadlineReminderSent) ? r.deadlineReminderSent : []),
+    lang: DEADLINE_REMINDER_TEXT[r.appLanguage] ? r.appLanguage : 'en'
+  };
+}
+
+function deadlineReminderSentKey(item, lead) {
+  return `${item.id}|${lead}|${item.dueMs}`;
+}
+
+async function scheduleDeadlineReminders() {
+  try {
+    const all = await chrome.alarms.getAll();
+    await Promise.all(all.filter(a => a.name.startsWith(DEADLINE_REMINDER_ALARM_PREFIX)).map(a => chrome.alarms.clear(a.name)));
+    const st = await deadlineReminderState();
+    if (!st.settings.enabled) return;
+    const now = Date.now();
+    for (const item of st.queue) {
+      if (!item || !Number.isFinite(item.dueMs) || item.dueMs <= now) continue;
+      for (const lead of st.settings.leads) {
+        const at = item.dueMs - lead * 3600000;
+        const key = deadlineReminderSentKey(item, lead);
+        if (st.sent.has(key)) continue;
+        const name = `${DEADLINE_REMINDER_ALARM_PREFIX}${item.id}|${lead}`;
+        if (at > now + 30000) {
+          await chrome.alarms.create(name, { when: at });
+        } else if (now - at < 6 * 3600000 && !st.settings.leads.some(l => l < lead && item.dueMs - l * 3600000 <= now)) {
+          // Missed while asleep and no shorter reminder is due yet: show it now.
+          await fireDeadlineReminder(name);
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('[SPeCTRUM Pro] Deadline reminder scheduling failed:', e?.message || e);
+  }
+}
+
+async function fireDeadlineReminder(alarmName) {
+  try {
+    const rest = alarmName.slice(DEADLINE_REMINDER_ALARM_PREFIX.length);
+    const cut = rest.lastIndexOf('|');
+    const id = rest.slice(0, cut);
+    const lead = Number(rest.slice(cut + 1));
+    const st = await deadlineReminderState();
+    if (!st.settings.enabled) return;
+    const item = st.queue.find(q => q.id === id);
+    if (!item || item.dueMs <= Date.now()) return;
+    const key = deadlineReminderSentKey(item, lead);
+    if (st.sent.has(key)) return;
+    st.sent.add(key);
+    const sentList = Array.from(st.sent).slice(-300);
+    await chrome.storage.local.set({ deadlineReminderSent: sentList });
+
+    const t = DEADLINE_REMINDER_TEXT[st.lang];
+    const leftMin = Math.max(1, Math.round((item.dueMs - Date.now()) / 60000));
+    const left = leftMin >= 90 ? t.hours.replace('{n}', String(Math.round(leftMin / 60))) : t.mins.replace('{n}', String(leftMin));
+    const locale = st.lang === 'zh' ? 'zh-CN' : (st.lang === 'bm' ? 'ms-MY' : 'en-GB');
+    const when = new Date(item.dueMs).toLocaleString(locale, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+    const kind = item.kind === 'test' ? t.test : t.assignment;
+    showDesktopNotification(
+      `deadline_${item.id}`,
+      `⏰ ${t.soon.replace('{h}', left)} · ${item.course || kind}`,
+      `${kind}: ${item.title}\n${t.at.replace('{when}', when)}`
+    );
+    await appendBackgroundLog('Reminder', `Deadline reminder (${lead} h): ${item.course} ${item.title}`);
+  } catch (e) {
+    console.warn('[SPeCTRUM Pro] Deadline reminder failed:', e?.message || e);
   }
 }

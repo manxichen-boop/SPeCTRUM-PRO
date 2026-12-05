@@ -210,8 +210,18 @@ async function aiTutorStreamAnthropic(settings, req, onText, signal) {
   const blocks = [];
   let stopReason = null;
   let text = '';
+  const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+  const takeUsage = (u) => {
+    if (!u) return;
+    if (u.input_tokens != null) usage.input = u.input_tokens;
+    if (u.output_tokens != null) usage.output = u.output_tokens;
+    if (u.cache_read_input_tokens != null) usage.cacheRead = u.cache_read_input_tokens;
+    if (u.cache_creation_input_tokens != null) usage.cacheWrite = u.cache_creation_input_tokens;
+  };
   await aiTutorReadSse(res, (ev) => {
-    if (ev.type === 'content_block_start') {
+    if (ev.type === 'message_start') {
+      takeUsage(ev.message && ev.message.usage);
+    } else if (ev.type === 'content_block_start') {
       blocks[ev.index] = Object.assign({}, ev.content_block);
     } else if (ev.type === 'content_block_delta') {
       const b = blocks[ev.index];
@@ -228,12 +238,13 @@ async function aiTutorStreamAnthropic(settings, req, onText, signal) {
       }
     } else if (ev.type === 'message_delta') {
       if (ev.delta && ev.delta.stop_reason) stopReason = ev.delta.stop_reason;
+      takeUsage(ev.usage); // cumulative counts
     } else if (ev.type === 'error') {
       throw new Error(`Claude API: ${(ev.error && ev.error.message) || 'stream error'}`);
     }
   }, signal);
 
-  return { text, stopReason, raw: aiTutorCleanAssistantBlocks(blocks.filter(Boolean)) };
+  return { text, stopReason, raw: aiTutorCleanAssistantBlocks(blocks.filter(Boolean)), usage, model };
 }
 
 // --- OpenAI-compatible --------------------------------------------------------------------------
@@ -246,6 +257,7 @@ async function aiTutorStreamOpenAI(settings, req, onText, signal) {
     body: JSON.stringify({
       model: settings.openaiModel,
       stream: true,
+      stream_options: { include_usage: true },
       messages: aiTutorToOpenAIMessages(req.system, req.history)
     }),
     signal
@@ -253,7 +265,12 @@ async function aiTutorStreamOpenAI(settings, req, onText, signal) {
   if (!res.ok) throw await aiTutorHttpError(res, 'API');
   let text = '';
   let stopReason = null;
+  let usage = null;
   await aiTutorReadSse(res, (ev) => {
+    if (ev && ev.usage) {
+      const cached = (ev.usage.prompt_tokens_details && ev.usage.prompt_tokens_details.cached_tokens) || 0;
+      usage = { input: (ev.usage.prompt_tokens || 0) - cached, output: ev.usage.completion_tokens || 0, cacheRead: cached, cacheWrite: 0 };
+    }
     const c = ev && ev.choices && ev.choices[0];
     if (!c) {
       if (ev && ev.error) throw new Error(`API: ${ev.error.message || 'stream error'}`);
@@ -266,10 +283,10 @@ async function aiTutorStreamOpenAI(settings, req, onText, signal) {
     }
     if (c.finish_reason) stopReason = c.finish_reason;
   }, signal);
-  return { text, stopReason, raw: null };
+  return { text, stopReason, raw: null, usage, model: settings.openaiModel };
 }
 
-// req: { system, history, maxTokens?, effort? }. Returns { text, stopReason, raw }.
+// req: { system, history, maxTokens?, effort?, source? }. Returns { text, stopReason, raw, usage, model }.
 async function aiTutorStream(settings, req, onText, signal) {
   if (!aiTutorHasKey(settings)) {
     const err = new Error('NO_KEY');
@@ -284,9 +301,17 @@ async function aiTutorStream(settings, req, onText, signal) {
         if (p.kind === 'pdf' && p.text === undefined && p.blob) p.text = await aiTutorPdfToText(p.blob);
       }
     }
-    return aiTutorStreamOpenAI(settings, req, cb, signal);
+    return aiTutorRecordUsage(await aiTutorStreamOpenAI(settings, req, cb, signal), req);
   }
-  return aiTutorStreamAnthropic(settings, req, cb, signal);
+  return aiTutorRecordUsage(await aiTutorStreamAnthropic(settings, req, cb, signal), req);
+}
+
+// Token counts go to backend/ai-tutor/ai-usage.js (usage ring, period totals).
+function aiTutorRecordUsage(res, req) {
+  if (res && res.usage && typeof aiUsageRecord === 'function') {
+    aiUsageRecord(res.model, res.usage, req && req.source);
+  }
+  return res;
 }
 
 function aiTutorReplyLanguageName(settings) {

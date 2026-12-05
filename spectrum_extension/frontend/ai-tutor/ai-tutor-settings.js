@@ -75,12 +75,15 @@ async function aiTutorRenderPrefCard() {
       </div>
     </div>
 
+    <div id="ait-usage-pref"></div>
+
     <div class="ait-pref-actions">
       <span id="ait-pref-status" class="ait-small"></span>
       <button type="button" class="pref-wireframe-btn" id="ait-pref-test">${aiTutorEsc(aiT('prefTest'))}</button>
       <button type="button" class="btn-cta-solid ait-btn" id="ait-pref-save">${aiTutorEsc(aiT('prefSave'))}</button>
     </div>`;
   aiTutorBindPrefCard(card);
+  if (typeof aiUsageRenderPref === 'function') aiUsageRenderPref();
 }
 
 function aiTutorReadPrefForm() {
@@ -129,7 +132,8 @@ function aiTutorBindPrefCard(card) {
         system: 'Reply with the single word OK.',
         history: [{ role: 'user', parts: [{ kind: 'text', text: 'Connection test.' }] }],
         effort: 'low',
-        maxTokens: 2000
+        maxTokens: 2000,
+        source: 'test'
       }, null);
       status(res && (res.text || res.stopReason) ? aiT('prefTestOk', { model: aiTutorModelLabel(s) }) : aiT('errorPrefix') + 'empty reply');
     } catch (e) {

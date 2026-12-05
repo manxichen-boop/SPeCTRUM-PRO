@@ -92,12 +92,15 @@ async function aiNotesSaveFile(dirHandle, courseFolder, baseName, content, ext, 
   const base = aiNotesSafeName(baseName);
   const blob = new Blob([content], { type: mime || 'text/markdown' });
   if (dirHandle) {
-    const sub = await dirHandle.getDirectoryHandle(course, { create: true });
+    // Reuse an existing subject folder in the vault when one matches (backend/materials/course-folders.js).
+    const sub = (typeof courseFolderResolve === 'function')
+      ? await courseFolderResolve(dirHandle, 'notes', courseFolderFindCourse(courseFolder), aiNotesSafeName, course)
+      : await dirHandle.getDirectoryHandle(course, { create: true });
     const { handle, name } = await aiNotesUniqueFileHandle(sub, base, ext || 'md');
     const w = await handle.createWritable();
     await w.write(blob);
     await w.close();
-    return { path: `${dirHandle.name}/${course}/${name}`, where: 'folder' };
+    return { path: `${dirHandle.name}/${sub.name}/${name}`, where: 'folder' };
   }
   const path = `SPeCTRUM Notes/${course}/${base}.${ext || 'md'}`;
   aiNotesDownloadBlob(blob, path);
@@ -120,5 +123,30 @@ function aiNotesDownloadBlob(blob, path) {
     a.download = path.split('/').pop();
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+}
+
+// True when <folder>/<Course>/<baseName>.md is already there (the weekly routine skips those slides).
+async function aiNotesNoteExists(dirHandle, courseFolder, baseName) {
+  if (!dirHandle) return false;
+  try {
+    const file = `${aiNotesSafeName(baseName)}.md`;
+    const names = [aiNotesSafeName(courseFolder || 'General')];
+    if (typeof courseFolderLoadMap === 'function') {
+      const map = await courseFolderLoadMap();
+      const mapped = map.notes[courseFolderKey(courseFolderFindCourse(courseFolder))];
+      if (mapped) names.unshift(mapped);
+    }
+    for (const n of names) {
+      try {
+        const sub = await dirHandle.getDirectoryHandle(n);
+        await sub.getFileHandle(file);
+        return true;
+      } catch (e) { /* try the next */ }
+    }
+    if (typeof matStatusHasNote === 'function' && await matStatusHasNote(baseName)) return true;
+    return false;
+  } catch (e) {
+    return false;
   }
 }

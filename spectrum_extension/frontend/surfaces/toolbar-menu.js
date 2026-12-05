@@ -4,9 +4,9 @@
 'use strict';
 
 const TOOLBAR_MENU_I18N = {
-  en: { more: 'More', language: 'Language', theme: 'Theme', ai: 'AI Tutor', tune: 'Tune glass', diag: 'Diagnostics', about: 'About' },
-  zh: { more: '更多', language: '语言', theme: '主题', ai: 'AI 辅导', tune: '玻璃调参', diag: '诊断日志', about: '关于' },
-  bm: { more: 'Lagi', language: 'Bahasa', theme: 'Tema', ai: 'Tutor AI', tune: 'Laras kaca', diag: 'Diagnostik', about: 'Perihal' }
+  en: { more: 'More', language: 'Language', theme: 'Theme', ai: 'AI Tutor', tune: 'Tune glass', diag: 'Diagnostics', about: 'About', resetLayout: 'Restore default layout' },
+  zh: { more: '更多', language: '语言', theme: '主题', ai: 'AI 辅导', tune: '玻璃调参', diag: '诊断日志', about: '关于', resetLayout: '恢复默认布局' },
+  bm: { more: 'Lagi', language: 'Bahasa', theme: 'Tema', ai: 'Tutor AI', tune: 'Laras kaca', diag: 'Diagnostik', about: 'Perihal', resetLayout: 'Pulihkan susun atur asal' }
 };
 
 function toolbarMenuT(key) {
@@ -14,8 +14,8 @@ function toolbarMenuT(key) {
   return TOOLBAR_MENU_I18N[lang][key] || TOOLBAR_MENU_I18N.en[key] || key;
 }
 
-// rows: [{ key, id, kind: 'inline' | 'action' }]. 'inline' controls (language, theme) sit in the row;
-// 'action' buttons become full-width menu rows.
+// rows: [{ key, id, kind: 'inline' | 'action', make? }]. 'inline' controls (language, theme) sit in the row;
+// 'action' buttons become full-width menu rows. make() builds the element when the page has none with that id.
 function toolbarMenuBuild(host, menuId, rows) {
   if (!host || document.getElementById(menuId)) return;
   const wrap = document.createElement('div');
@@ -29,7 +29,7 @@ function toolbarMenuBuild(host, menuId, rows) {
   const panel = wrap.querySelector('.tb-more-panel');
   let moved = 0;
   rows.forEach((row) => {
-    const el = document.getElementById(row.id);
+    const el = document.getElementById(row.id) || (typeof row.make === 'function' ? row.make() : null);
     if (!el) return;
     const line = document.createElement('div');
     line.className = `tb-more-row tb-more-${row.kind}`;
@@ -69,6 +69,18 @@ function toolbarMenuBuild(host, menuId, rows) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 }
 
+// Home week grid: back to the original tile order and widths (homeGridResetLayout in home-week-grid.js).
+function toolbarMenuMakeResetLayout() {
+  if (typeof homeGridResetLayout !== 'function') return null;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'btn-home-reset-layout';
+  btn.className = 'btn-wireframe';
+  btn.innerHTML = '<svg class="icon-svg" viewBox="0 0 24 24" style="width:12px;height:12px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg>';
+  btn.addEventListener('click', () => homeGridResetLayout());
+  return btn;
+}
+
 function toolbarMenuLabel() {
   document.querySelectorAll('.tb-more-label').forEach((el) => { el.textContent = toolbarMenuT('more'); });
   document.querySelectorAll('.tb-more-row').forEach((row) => {
@@ -86,7 +98,8 @@ function toolbarMenuInit() {
     { key: 'theme', id: 'theme-mode-popup', kind: 'inline' },
     { key: 'ai', id: 'btn-ai-tutor-popup', kind: 'action' },
     { key: 'tune', id: 'btn-glass-tuner-popup', kind: 'action' },
-    { key: 'about', id: 'btn-about-app-popup', kind: 'action' }
+    { key: 'about', id: 'btn-about-app-popup', kind: 'action' },
+    { key: 'resetLayout', id: 'btn-home-reset-layout', kind: 'action', make: toolbarMenuMakeResetLayout }
   ]);
   if (popupHost && popupClose) popupHost.appendChild(popupClose); // keep ✕ last
 

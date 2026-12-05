@@ -1,5 +1,7 @@
 # SPeCTRUM PRO™ — All-in-One UM Academic Companion
 
+**English** · [简体中文](README.zh-CN.md)
+
 SPeCTRUM Pro is an all-in-one academic companion and productivity workstation built specifically for students and faculty of **Universiti Malaya (UM)** using the SPeCTRUM learning management system (`spectrum.um.edu.my`).
 
 Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro unifies your courses, schedules, deadlines, attendance check-ins, and study materials into a single, cohesive academic hub.
@@ -47,7 +49,7 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 - **Attendance Background Automation**:
   - Optional periodic background checking (10m, 15m, 30m, 60m).
   - Desktop notifications when an active class attendance check-in window opens.
-- **Academic Week Calibration**: Calibrate the Semester Week 1 start date for accurate week numbering across timelines and timetables.
+- **Academic Week Calibration**: Calibrate the Semester 1 and Semester 2 Week 1 start dates and mid-semester breaks for accurate week numbering across timelines and timetables.
 - **System Course Exclusions**: Cleanly hide non-academic portal courses (e.g., LEAP, Turnitin, Co-curriculum).
 - **Multilingual Support**: Instant live interface translation across **English**, **Bahasa Melayu (BM)**, and **Chinese (中文)**.
 - **Theme Engine**: Toggle between **Light**, **Dark**, and **Cyberpunk** themes.
@@ -79,6 +81,33 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 - **Assignment tutoring**: reads the task page and its attachments, then guides you step by step (it coaches, it does not hand out answers). Chat, study-notes and mind-map modes.
 - **Slides → Obsidian notes**: turns lecture slides into Markdown study notes and saves them into a folder you pick (e.g. your Obsidian vault).
 - Set the provider and API key in **Preferences** (Claude by default; OpenAI-compatible endpoints supported).
+
+#### ⚡ One-Click Weekly Routine
+- **⚡ Save + notes in one go** on the materials tile: saves this week's files (PDF preferred), then turns the week's slides into Obsidian notes. Slides that already have a note are skipped, so running it twice never pays twice.
+
+#### 🧪 Tests Hub & AI Review
+- The **Tests** tile merges every assessment into one list: Moodle quizzes, tests found in **announcements**, and ones you **add by hand** (e.g. announced by email). Same course + same day + similar name = one entry, with **Moodle / Notice / Mine** source badges that open the original.
+- Announcements that mention a test get a **📝 Mentions a test** tag that jumps to the matching entry. The 3-day banner uses the same merged list, so nothing is announced twice.
+- **AI review** on every test: reads the scope ("Chapter 1-4", "Week 3-6", "第1-3章") from the quiz page and announcements, lets you edit it, picks the matching slides, then runs a guided revision: key points, practice questions one at a time with feedback, and a summary sheet on request.
+
+#### ⏰ Deadline Reminders
+- Chrome system notifications **24 h and 3 h** (optionally 1 h) before assignments and tests are due, even when the extension is closed. Submitted work is skipped. On/off, lead times and a test button in **Preferences**.
+
+#### 📅 Week Calibration
+- Set **Semester 2 Week 1** and **mid-semester breaks** in Preferences. Break weeks show as "Break" and are not counted, so Week N after the break stays right everywhere (header, home grid, downloader).
+
+#### 📁 Your Own Subject Folders
+- Already have folders like `WIA2001` or `Database`? Downloads and notes go into the **matching existing folder** (by course code or name) instead of a new one. Every course → folder match can be changed in **Preferences → Course folders**.
+
+#### 📊 Material Status
+- **Status** (Materials toolbar / home tile) shows every course file as **Downloaded / Not downloaded** and **Note / No note**, grouped by course and week, even when your files are **spread over several folders**: add as many folders to check as you like (Downloads, course folders, your Obsidian vault). Names are compared loosely (PDF vs PPTX, "(2)" copies, punctuation).
+- Bulk actions: **download the missing ones** and **make notes for the missing ones**.
+
+#### 💰 AI Usage Ring
+- A ring in the AI dialog header with **"Used this month"** tokens against a budget you set (daily / weekly / monthly). Click it for an estimated cost, this window's usage and the last call.
+
+#### 🧩 Layout
+- Double-click a tile's grip to switch it between **wide and narrow**; **⋯ More → Restore default layout** resets order and widths.
 
 #### 🧰 Cleaner Toolbar
 - Less-used header controls (language, theme, glass tuner, AI, diagnostics, About) moved into one **⋯ More** menu. Sync, Pin, Full Screen and the attendance monitor stay visible.

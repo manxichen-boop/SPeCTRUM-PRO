@@ -30,6 +30,7 @@ body.is-full-tab #home-back-pill { display: none !important; }
   letter-spacing: -0.02em;
   color: var(--text-primary);
 }
+.home-week-break-after { font-size: 14px; font-weight: 600; color: var(--text-muted); letter-spacing: 0; }
 .home-week-sub {
   margin-top: 3px;
   font: 600 11px var(--font-mono);
@@ -260,3 +261,28 @@ body.is-full-tab #home-back-pill { display: none !important; }
 .home-tiles > [data-tile]:hover .home-grip { opacity: 1; background: var(--bg-subtle); }
 .home-shortcuts[data-tile] { position: relative; padding-right: 26px; }
 .home-grip-float { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); margin: 0; }
+
+/* Weekly routine button on the materials tile */
+.home-tile-btn-primary { background: var(--bg-primary-cta); color: var(--text-on-dark); border-color: var(--bg-primary-cta); }
+.home-tile-btn-primary:hover { background: var(--bg-cta-hover); }
+/* Grip: drag to move, double-click to switch wide / narrow */
+.home-grip { cursor: grab; }
+
+/* Tests hub (frontend/activities/assessment-hub.js) */
+.assess-badge { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 4px; font: 700 9px/15px var(--font-sans); vertical-align: 1px; background: var(--bg-subtle); color: var(--text-secondary); }
+.assess-badge-moodle { background: var(--signal-test-bg); color: var(--signal-test-text); }
+.assess-badge-notice { background: var(--signal-notice-bg); color: var(--signal-notice-text); }
+.assess-badge-manual { background: var(--signal-assignment-bg); color: var(--signal-assignment-text); }
+.assess-srcs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px; }
+.assess-src { border: 1px solid var(--border-subtle); background: transparent; border-radius: 999px; padding: 1px 8px; font: 600 10.5px var(--font-sans); color: var(--text-secondary); cursor: pointer; }
+span.assess-src { cursor: default; }
+.assess-src:hover { border-color: var(--border-medium); }
+.assess-del { border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 11px; }
+.assess-row.assess-flash { animation: assessFlash 2.2s ease; }
+@keyframes assessFlash { 0%, 40% { box-shadow: 0 0 0 2px var(--signal-test); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.assess-mention { margin-left: 6px; border: none; border-radius: 999px; padding: 1px 7px; background: var(--signal-test-bg); color: var(--signal-test-text); font: 700 10px var(--font-sans); cursor: pointer; }
+.assess-add-btn { margin-top: 8px; }
+.assess-form { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.assess-form label { display: flex; flex-direction: column; gap: 3px; font: 600 11px var(--font-sans); color: var(--text-secondary); }
+.assess-form .pref-select { padding: 4px 8px; font-size: 12px; }
+.assess-form-btns { display: flex; justify-content: flex-end; gap: 6px; }

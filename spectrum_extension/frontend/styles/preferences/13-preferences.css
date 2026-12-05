@@ -1086,3 +1086,26 @@ body.is-full-tab .pref-sticky-footer {
   overflow-y: auto;
 }
 
+
+/* Week calibration extras (frontend/preferences/semester-calibration.js) */
+.sem-cal-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.sem-cal-actions { display: flex; align-items: center; gap: 8px; }
+.sem-cal-date { padding: 4px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; cursor: pointer; }
+.sem-cal-breaks { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.sem-cal-break-list { display: flex; flex-direction: column; gap: 6px; }
+.sem-cal-break-row { display: flex; align-items: center; gap: 8px; }
+.sem-cal-weeks { padding: 4px 8px; font-size: 11.5px; }
+.sem-cal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sem-cal-today { font: 700 11px var(--font-mono); color: var(--text-secondary); }
+
+/* Deadline reminders card (frontend/preferences/deadline-reminders-ui.js) */
+.dr-leads-row { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.dr-leads { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); }
+.dr-lead { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.dr-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+/* Course folders card (frontend/preferences/course-folders-ui.js) */
+.cf-table { display: grid; grid-template-columns: minmax(70px, auto) 1fr 1fr; gap: 6px 10px; align-items: center; margin-top: 8px; }
+.cf-head { font: 700 10.5px var(--font-mono); letter-spacing: 0.04em; color: var(--text-muted); text-transform: uppercase; }
+.cf-course { font: 700 12px var(--font-mono); color: var(--text-primary); }
+.cf-select { width: 100%; padding: 4px 8px; font-size: 11.5px; }

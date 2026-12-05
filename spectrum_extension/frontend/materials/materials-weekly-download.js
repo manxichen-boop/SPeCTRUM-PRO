@@ -455,6 +455,58 @@
     return (data && data.blob) ? [{ subPath: [], blob: data.blob, filename: data.filename }] : [];
   }
 
+  // Saves matched files into <root>/<Course>/<Week NN>/ (or Downloads when root is null).
+  // onProgress(i, total, match); onEntry(match, entry) sees every saved blob (used by the weekly routine).
+  // Returns { saved, skipped, failed }.
+  async function weeklyMatDownloadMatches(selected, root, weekNum, onProgress, onEntry) {
+    let allowedExts = materialsDefaultSettings.extensions;
+    try {
+      const prefs = await chrome.storage.local.get(materialsDefaultSettings);
+      if (prefs && Array.isArray(prefs.extensions) && prefs.extensions.length > 0) allowedExts = prefs.extensions;
+    } catch (e) {}
+
+    // weekNum may also be a ready-made folder name (material status: files outside any week section).
+    const weekFolder = typeof weekNum === 'string' ? weekNum : weeklyMatT('weeklyWeek', { n: String(weekNum).padStart(2, '0') });
+    let saved = 0;
+    let skipped = 0;
+    let failed = 0;
+
+    for (let i = 0; i < selected.length; i++) {
+      const m = selected[i];
+      const courseFolder = `${m.course.code || ''} ${m.course.title || ''}`.trim() || 'Course';
+      if (onProgress) onProgress(i, selected.length, m);
+      try {
+        const entries = await weeklyMatFetchEntry(m, allowedExts);
+        if (entries.length === 0) { failed++; continue; }
+        for (const entry of entries) {
+          if (onEntry) onEntry(m, entry);
+          if (root) {
+            // Reuse the student's own subject folder when one matches (backend/materials/course-folders.js).
+            const courseDir = (typeof courseFolderResolve === 'function')
+              ? await courseFolderResolve(root, 'materials', m.course, n => materialsSanitizeFilename(n).replace(/^\.+/, '') || 'Course')
+              : await weeklyMatGetSubdir(root, [courseFolder]);
+            const dir = await weeklyMatGetSubdir(courseDir, [weekFolder, ...entry.subPath]);
+            const result = await weeklyMatWriteFile(dir, entry.filename, entry.blob);
+            if (result === 'saved') saved++; else skipped++;
+            if (typeof matStatusRecordDownload === 'function') matStatusRecordDownload(m, entry.filename, `${root.name}/${courseDir.name}/${weekFolder}/${entry.filename}`);
+          } else {
+            const parts = ['SPeCTRUM', courseFolder, weekFolder, ...entry.subPath].map(p => materialsSanitizeFilename(p));
+            const blobUrl = URL.createObjectURL(entry.blob);
+            chrome.downloads.download({ url: blobUrl, filename: `${parts.join('/')}/${entry.filename}`, saveAs: false, conflictAction: 'uniquify' }, () => {
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+            });
+            saved++;
+            if (typeof matStatusRecordDownload === 'function') matStatusRecordDownload(m, entry.filename, `Downloads/${parts.join('/')}/${entry.filename}`);
+          }
+        }
+      } catch (e) {
+        console.warn('[SPeCTRUM Pro] Weekly download failed for', m.file.title, e);
+        failed++;
+      }
+    }
+    return { saved, skipped, failed };
+  }
+
   async function weeklyMatStartDownload() {
     if (weeklyMatState.busy) return;
     const selected = weeklyMatSelectedMatches();
@@ -474,43 +526,9 @@
     weeklyMatState.busy = true;
     weeklyMatUpdateStartButton();
 
-    let allowedExts = materialsDefaultSettings.extensions;
-    try {
-      const prefs = await chrome.storage.local.get(materialsDefaultSettings);
-      if (prefs && Array.isArray(prefs.extensions) && prefs.extensions.length > 0) allowedExts = prefs.extensions;
-    } catch (e) {}
-
-    const weekFolder = weeklyMatT('weeklyWeek', { n: String(weeklyMatState.weekNum).padStart(2, '0') });
-    let saved = 0;
-    let skipped = 0;
-    let failed = 0;
-
-    for (let i = 0; i < selected.length; i++) {
-      const m = selected[i];
-      const courseFolder = `${m.course.code || ''} ${m.course.title || ''}`.trim() || 'Course';
-      weeklyMatSetProgress(i, selected.length, `${i + 1} / ${selected.length} · ${m.file.title}`);
-      try {
-        const entries = await weeklyMatFetchEntry(m, allowedExts);
-        if (entries.length === 0) { failed++; continue; }
-        for (const entry of entries) {
-          if (root) {
-            const dir = await weeklyMatGetSubdir(root, [courseFolder, weekFolder, ...entry.subPath]);
-            const result = await weeklyMatWriteFile(dir, entry.filename, entry.blob);
-            if (result === 'saved') saved++; else skipped++;
-          } else {
-            const parts = ['SPeCTRUM', courseFolder, weekFolder, ...entry.subPath].map(p => materialsSanitizeFilename(p));
-            const blobUrl = URL.createObjectURL(entry.blob);
-            chrome.downloads.download({ url: blobUrl, filename: `${parts.join('/')}/${entry.filename}`, saveAs: false, conflictAction: 'uniquify' }, () => {
-              setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
-            });
-            saved++;
-          }
-        }
-      } catch (e) {
-        console.warn('[SPeCTRUM Pro] Weekly download failed for', m.file.title, e);
-        failed++;
-      }
-    }
+    const { saved, skipped, failed } = await weeklyMatDownloadMatches(selected, root, weeklyMatState.weekNum, (i, total, m) => {
+      weeklyMatSetProgress(i, total, `${i + 1} / ${total} · ${m.file.title}`);
+    });
 
     weeklyMatSetProgress(selected.length, selected.length, weeklyMatT('weeklyDone', { saved, skipped, failed }));
     weeklyMatState.busy = false;

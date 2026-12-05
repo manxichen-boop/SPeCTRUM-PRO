@@ -173,3 +173,45 @@
   .ait-task { grid-template-columns: 1fr; gap: 2px; }
   .ait-pref-grid { grid-template-columns: 1fr; }
 }
+
+/* Usage ring in the AI dialog headers (frontend/ai-tutor/ai-usage-ring.js) */
+.ai-usage-ring {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 1px 8px 1px 2px; border: 1px solid var(--border-subtle); border-radius: 999px;
+  background: transparent; color: var(--text-secondary); cursor: pointer; font: 700 10.5px var(--font-sans);
+}
+.ai-usage-ring:empty { display: none; }
+.ai-usage-ring:hover { border-color: var(--border-medium); }
+.ai-usage-ring-label { font-weight: 600; color: var(--text-muted); }
+.ai-usage-ring-num { font-family: var(--font-mono); }
+.ai-usage-ring-svg { flex: 0 0 auto; }
+.ai-usage-track { fill: none; stroke: var(--border-subtle); stroke-width: 3; }
+.ai-usage-fill { fill: none; stroke-width: 3; stroke-linecap: round; transition: stroke-dasharray 0.4s ease; }
+.ai-usage-low .ai-usage-fill { stroke: var(--signal-attendance); }
+.ai-usage-mid .ai-usage-fill { stroke: var(--signal-assignment); }
+.ai-usage-high .ai-usage-fill { stroke: #dc2626; }
+.ai-usage-pop {
+  position: fixed; z-index: 100002; width: 260px; padding: 10px 12px;
+  background: var(--bg-panel); color: var(--text-primary);
+  border: 1px solid var(--border-medium); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  font: 500 11.5px/1.5 var(--font-sans); display: flex; flex-direction: column; gap: 3px;
+}
+.ai-usage-pop[hidden] { display: none; }
+.ai-usage-pop-title { font-weight: 800; margin-bottom: 2px; }
+.ai-usage-pop-muted { color: var(--text-muted); font-size: 10.5px; }
+.ai-usage-pop-sep { height: 1px; background: var(--divider); margin: 4px 0; }
+.ai-usage-pref { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ai-usage-pref-fields { display: flex; gap: 8px; flex-wrap: wrap; }
+.ai-usage-pref-fields label { display: flex; flex-direction: column; gap: 3px; }
+.ai-usage-pref-fields .ait-input { min-width: 120px; }
+
+/* AI review (frontend/ai-tutor/ai-review.js) */
+.air-sources { margin: 0; padding-left: 16px; font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+.air-sources a { color: var(--text-primary); }
+.air-badge { display: inline-block; padding: 0 5px; border-radius: 4px; font: 700 9.5px/16px var(--font-sans); background: var(--bg-subtle); color: var(--text-secondary); }
+.air-badge-moodle { background: var(--signal-test-bg); color: var(--signal-test-text); }
+.air-badge-notice { background: var(--signal-notice-bg); color: var(--signal-notice-text); }
+.air-badge-manual { background: var(--signal-assignment-bg); color: var(--signal-assignment-text); }
+.air-matched { background: var(--signal-attendance-bg); border-radius: 6px; }
+.air-slides { max-height: 260px; overflow: auto; }
+.air-focus { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }

@@ -1384,3 +1384,35 @@ body.is-inspector-dragging * {
 .wk-dl-progress { padding: 6px 18px 10px; }
 .wk-dl-progress-track { height: 4px; background: var(--bg-subtle); border-radius: 2px; overflow: hidden; }
 .wk-dl-progress-fill { width: 0%; height: 100%; background: var(--bg-primary-cta); transition: width 0.2s; }
+
+/* Weekly routine dialog (frontend/materials/weekly-routine.js) */
+.wr-body { display: flex; flex-direction: column; gap: 10px; }
+.wr-plan { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--text-primary); }
+.wr-step { font-weight: 700; }
+.wr-step.wr-off { opacity: 0.45; text-decoration: line-through; }
+.wr-courses { margin: 0 0 0 18px; padding: 0; font-size: 11.5px; color: var(--text-secondary); }
+.wr-notes-toggle { display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
+.wr-log { max-height: 220px; overflow: auto; display: flex; flex-direction: column; gap: 3px; font: 500 11px/1.45 var(--font-mono); color: var(--text-secondary); }
+.wr-log:empty { display: none; }
+.wr-line.wr-ok { color: var(--signal-attendance-text); }
+.wr-line.wr-err { color: #dc2626; }
+.wr-line.wr-muted { color: var(--text-muted); }
+
+/* Material status dialog (frontend/materials/material-status-ui.js) */
+.ms-card { max-width: 760px; }
+.ms-roots { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 16px 0; font-size: 11.5px; }
+.ms-roots-label { font-weight: 700; color: var(--text-secondary); }
+.ms-root { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid var(--border-subtle); border-radius: 999px; }
+.ms-root-locked { border-style: dashed; color: var(--text-muted); }
+.ms-root-btn { border: none; background: transparent; color: var(--text-secondary); font: 700 10.5px var(--font-sans); cursor: pointer; padding: 0 2px; }
+.ms-root-add { border: 1px dashed var(--border-medium); border-radius: 999px; padding: 2px 8px; }
+.ms-toolbar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; flex-wrap: wrap; }
+.ms-filters { display: flex; gap: 4px; margin-right: auto; }
+.ms-filter { border: 1px solid var(--border-subtle); background: transparent; border-radius: 999px; padding: 2px 10px; font: 600 11px var(--font-sans); color: var(--text-secondary); cursor: pointer; }
+.ms-filter.active { background: var(--bg-primary-cta); color: var(--text-on-dark); border-color: var(--bg-primary-cta); }
+.ms-week { margin: 6px 0 2px; font: 700 10.5px var(--font-mono); color: var(--text-muted); text-transform: uppercase; }
+.ms-badge { flex: 0 0 auto; padding: 0 6px; border-radius: 4px; font: 700 9.5px/16px var(--font-sans); }
+.ms-ok { background: var(--signal-attendance-bg); color: var(--signal-attendance-text); }
+.ms-miss { background: var(--signal-assignment-bg); color: var(--signal-assignment-text); }
+.ms-na { color: var(--text-disabled); }
+.ms-progress { padding: 0 16px; min-height: 14px; }
