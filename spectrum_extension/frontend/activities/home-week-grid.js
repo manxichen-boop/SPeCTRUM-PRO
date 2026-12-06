@@ -64,7 +64,7 @@ const HOME_GRID_I18N = {
 
 let homeGridState = {
   on: true,
-  view: 'grid',           // 'grid' | 'tasks' | 'tests' | 'notices'
+  view: 'grid',           // 'grid' | 'tasks' | 'tests' | 'notices' | 'overdue' | 'online'
   scan: null,             // last notice scan { ts, weekNum, items }
   scanning: false,
   scanText: '',
@@ -510,6 +510,8 @@ function homeGridGridHtml() {
       <div class="home-tile-head"><span class="home-tile-icon">🧪</span><span class="home-tile-name">${homeGridEsc(homeGridT('tests'))}</span><span class="home-tile-count">${testCount}</span></div>
       ${testCount ? `<ul class="home-mini-list">${testPreview}</ul>` : `<div class="home-empty">${homeGridEsc(homeGridT('noTests'))}</div>`}
     </section>
+    ${typeof overdueTileHtml === 'function' ? overdueTileHtml() : ''}
+    ${typeof onlineTileHtml === 'function' ? onlineTileHtml() : ''}
     <div class="home-shortcuts" data-tile="shortcuts" draggable="true">
       <button type="button" class="home-shortcut" data-home-action="timetable">🗓️<span>${homeGridEsc(homeGridT('timetable'))}</span></button>
       <button type="button" class="home-shortcut" data-home-action="materials-tab">📚<span>${homeGridEsc(homeGridT('materialsTab'))}</span></button>
@@ -524,6 +526,12 @@ function homeGridDetailHtml(view) {
   const group = (label, rows) => rows.length ? `<div class="home-group-label">${homeGridEsc(label)} · ${rows.length}</div>${rows.join('')}` : '';
   if (view === 'tests' && typeof assessHubDetailHtml === 'function') {
     return `${head(homeGridT('tests'))}${assessHubDetailHtml()}`;
+  }
+  if (view === 'overdue' && typeof overdueDetailHtml === 'function') {
+    return `${head(typeof overdueTileT === 'function' ? overdueTileT('title') : 'Overdue')}${overdueDetailHtml()}`;
+  }
+  if (view === 'online' && typeof onlineDetailHtml === 'function') {
+    return `${head(typeof onlineTileT === 'function' ? onlineTileT('title') : 'Online classes')}${onlineDetailHtml()}`;
   }
   if (view === 'tasks' || view === 'tests') {
     const list = homeGridTaskList(view);
@@ -714,6 +722,8 @@ function homeGridAction(action, el) {
       break;
     default:
       if (action.startsWith('assess-') && typeof assessHubAction === 'function') assessHubAction(action, el);
+      else if (action.startsWith('overdue-') && typeof overdueTileAction === 'function') overdueTileAction(action, el);
+      else if (action.startsWith('online-') && typeof onlineTileAction === 'function') onlineTileAction(action, el);
       break;
   }
 }

@@ -90,6 +90,16 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 - Announcements that mention a test get a **📝 Mentions a test** tag that jumps to the matching entry. The 3-day banner uses the same merged list, so nothing is announced twice.
 - **AI review** on every test: reads the scope ("Chapter 1-4", "Week 3-6", "第1-3章") from the quiz page and announcements, lets you edit it, picks the matching slides, then runs a guided revision: key points, practice questions one at a time with feedback, and a summary sheet on request.
 
+#### ⏰ Overdue Assignments: Can I Still Submit?
+- An **Overdue** tile on the home grid lists every past-due assignment you have not submitted (hidden ones are left out), sorted into **Can submit late**, **Can no longer submit** and **Unknown**.
+- For each one the extension opens the Moodle assignment page and reads the **cut-off date**, the "not accepting submissions" notice and whether the **Add / Edit submission** button is still there (English, Malay and Chinese Moodle). Late-allowed items show **how long until the cut-off**; every row opens the assignment in Moodle.
+- Results are cached for a few hours (closed ones for a week); **Re-check** refreshes them. It reads the page for you, so still check before relying on it.
+
+#### 💻 Online Classes This Week
+- An **Online classes** tile lists this week's timetable by day with an **Online / In-person** badge. A class is **in person unless the lecturer says otherwise**.
+- It reads announcements, forum posts (their full text) and course-page labels of each course for **online, Zoom, Google Meet, Teams, Webex, 线上, 网课, dalam talian, kelas maya** and meeting links, and works out which classes they mean: written dates, weekdays ("this Friday", "Selasa minggu depan", "下周二"), "Week 10", "this week", "until further notice", and lecture / tutorial / lab. A later "back to face-to-face" notice switches it back.
+- Each online class shows the **sentence from the notice**, a link to it and the **meeting link** when one was posted. Click a badge to set a class yourself (auto → online → in-person → auto).
+
 #### ⏰ Deadline Reminders
 - Chrome system notifications **24 h and 3 h** (optionally 1 h) before assignments and tests are due, even when the extension is closed. Submitted work is skipped. On/off, lead times and a test button in **Preferences**.
 

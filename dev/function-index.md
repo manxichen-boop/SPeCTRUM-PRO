@@ -17,8 +17,8 @@ Output is deterministic (sorted, no timestamps).
 
 | metric | count |
 |---|---|
-| files indexed | 96 |
-| functions listed | 849 |
+| files indexed | 100 |
+| functions listed | 905 |
 | window.* exports listed | 141 |
 | parse errors | 0 |
 
@@ -273,6 +273,21 @@ Lines: 256
 | homeNoticeSections | 34 | top-level |
 | homeNoticeText | 13 | top-level |
 
+### backend/fetchers/overdue-status.js
+
+Lines: 182
+
+| name | line | where |
+|---|---|---|
+| overdueEntryFresh | 132 | top-level |
+| overdueFetchOne | 139 | top-level |
+| overdueIsAssignUrl | 118 | top-level |
+| overdueLoadCache | 122 | top-level |
+| overdueParseAssignPage | 88 | top-level |
+| overdueParseDate | 34 | top-level |
+| overdueReadRows | 72 | top-level |
+| overdueRefreshStatuses | 157 | top-level |
+
 ### backend/materials/course-folders.js
 
 Lines: 112
@@ -425,6 +440,31 @@ Lines: 342
 | stopSyncProgressTicker | 247 | top-level |
 | updateActivitiesFetchProgress | 254 | top-level |
 
+### backend/sync/online-class-detect.js
+
+Lines: 367
+
+| name | line | where |
+|---|---|---|
+| onlineClassAddDays | 55 | top-level |
+| onlineClassAnalyze | 67 | top-level |
+| onlineClassBuildWeek | 276 | top-level |
+| onlineClassDateKey | 41 | top-level |
+| onlineClassDay0 | 45 | top-level |
+| onlineClassExplicitDates | 115 | top-level |
+| onlineClassFetchBodies | 341 | top-level |
+| onlineClassLoad | 322 | top-level |
+| onlineClassMonday | 49 | top-level |
+| onlineClassNearYear | 107 | top-level |
+| onlineClassNormCode | 60 | top-level |
+| onlineClassPostText | 333 | top-level |
+| onlineClassScope | 220 | top-level |
+| onlineClassSessionKey | 267 | top-level |
+| onlineClassSnippet | 89 | top-level |
+| onlineClassVenueIsOnline | 262 | top-level |
+| onlineClassWeekdayDates | 156 | top-level |
+| onlineClassWeekMondays | 201 | top-level |
+
 ### backend/sync/refresh.js
 
 Lines: 437
@@ -569,20 +609,20 @@ Lines: 821
 
 ### frontend/activities/home-week-grid.js
 
-Lines: 867
+Lines: 877
 
 | name | line | where |
 |---|---|---|
-| homeGridAction | 672 | top-level |
-| homeGridAddGrips | 568 | top-level |
+| homeGridAction | 680 | top-level |
+| homeGridAddGrips | 576 | top-level |
 | homeGridAgo | 120 | top-level |
 | homeGridAlertWhen | 354 | top-level |
-| homeGridApplyOrder | 581 | top-level |
-| homeGridApplyWidths | 593 | top-level |
-| homeGridBindDrag | 624 | top-level |
+| homeGridApplyOrder | 589 | top-level |
+| homeGridApplyWidths | 601 | top-level |
+| homeGridBindDrag | 632 | top-level |
 | homeGridCourses | 200 | top-level |
 | homeGridDateLabel | 115 | top-level |
-| homeGridDetailHtml | 522 | top-level |
+| homeGridDetailHtml | 524 | top-level |
 | homeGridDueMs | 129 | top-level |
 | homeGridEsc | 90 | top-level |
 | homeGridFindDate | 297 | top-level |
@@ -590,27 +630,27 @@ Lines: 867
 | homeGridHeaderHtml | 429 | top-level |
 | homeGridIsActiveSurface | 94 | top-level |
 | homeGridIsNew | 191 | top-level |
-| homeGridLoadScan | 849 | top-level |
+| homeGridLoadScan | 859 | top-level |
 | homeGridMaterialsCount | 453 | top-level |
-| homeGridMount | 764 | top-level |
+| homeGridMount | 774 | top-level |
 | homeGridNextClassHtml | 439 | top-level |
 | homeGridNoticeRow | 405 | top-level |
 | homeGridNotices | 161 | top-level |
-| homeGridOnClick | 721 | top-level |
+| homeGridOnClick | 731 | top-level |
 | homeGridOpenUrl | 109 | top-level |
 | homeGridRelativeWeekday | 249 | top-level |
-| homeGridRender | 547 | top-level |
+| homeGridRender | 555 | top-level |
 | homeGridRenderTicker | 366 | top-level |
-| homeGridResetLayout | 611 | top-level |
-| homeGridSaveOrder | 619 | top-level |
+| homeGridResetLayout | 619 | top-level |
+| homeGridSaveOrder | 627 | top-level |
 | homeGridScanNotices | 206 | top-level |
 | homeGridScanStatus | 422 | top-level |
-| homeGridScheduleRender | 657 | top-level |
-| homeGridSetOn | 662 | top-level |
+| homeGridScheduleRender | 665 | top-level |
+| homeGridSetOn | 670 | top-level |
 | homeGridT | 82 | top-level |
 | homeGridTaskList | 138 | top-level |
 | homeGridTaskRow | 389 | top-level |
-| homeGridToggleWidth | 602 | top-level |
+| homeGridToggleWidth | 610 | top-level |
 | homeGridUpcomingAlerts | 312 | top-level |
 | homeGridWeek | 98 | top-level |
 
@@ -652,6 +692,50 @@ Lines: 1609
 | sortAttendanceItems | 1267 | top-level |
 | updateTimelineFloatingNavButtons | 1093 | top-level |
 | updateTimelineHeaderFromScroll | 962 | top-level |
+
+### frontend/activities/online-class-tile.js
+
+Lines: 248
+
+| name | line | where |
+|---|---|---|
+| onlineDetailHtml | 141 | top-level |
+| onlineTileAction | 176 | top-level |
+| onlineTileBadge | 89 | top-level |
+| onlineTileEsc | 52 | top-level |
+| onlineTileFetchBodies | 202 | top-level |
+| onlineTileHtml | 96 | top-level |
+| onlineTileInit | 218 | top-level |
+| onlineTileNotices | 65 | top-level |
+| onlineTileRow | 119 | top-level |
+| onlineTileRows | 83 | top-level |
+| onlineTileSaveOverrides | 164 | top-level |
+| onlineTileSessions | 56 | top-level |
+| onlineTileSourceText | 112 | top-level |
+| onlineTileT | 43 | top-level |
+| onlineTileWeekStart | 77 | top-level |
+
+### frontend/activities/overdue-tile.js
+
+Lines: 214
+
+| name | line | where |
+|---|---|---|
+| overdueDetailHtml | 148 | top-level |
+| overdueTileAction | 185 | top-level |
+| overdueTileEsc | 49 | top-level |
+| overdueTileGroups | 89 | top-level |
+| overdueTileHtml | 110 | top-level |
+| overdueTileInit | 190 | top-level |
+| overdueTileList | 66 | top-level |
+| overdueTileReason | 122 | top-level |
+| overdueTileRefresh | 161 | top-level |
+| overdueTileRerender | 157 | top-level |
+| overdueTileRow | 133 | top-level |
+| overdueTileSpan | 53 | top-level |
+| overdueTileStatusLine | 102 | top-level |
+| overdueTileT | 42 | top-level |
+| overdueTileWhen | 60 | top-level |
 
 ### frontend/activities/tabs-sort-and-date-range.js
 
@@ -2164,16 +2248,16 @@ marker, because duplicate names across files matter here.
 | hideLoginPrompt | frontend/boot/popup-boot-6.js:402 |  |
 | hidePageNavControls | frontend/materials/materials-preview.js:845 |  |
 | hidePrivacyConsent | backend/sync/cache-boot.js:14 |  |
-| homeGridAction | frontend/activities/home-week-grid.js:672 |  |
-| homeGridAddGrips | frontend/activities/home-week-grid.js:568 |  |
+| homeGridAction | frontend/activities/home-week-grid.js:680 |  |
+| homeGridAddGrips | frontend/activities/home-week-grid.js:576 |  |
 | homeGridAgo | frontend/activities/home-week-grid.js:120 |  |
 | homeGridAlertWhen | frontend/activities/home-week-grid.js:354 |  |
-| homeGridApplyOrder | frontend/activities/home-week-grid.js:581 |  |
-| homeGridApplyWidths | frontend/activities/home-week-grid.js:593 |  |
-| homeGridBindDrag | frontend/activities/home-week-grid.js:624 |  |
+| homeGridApplyOrder | frontend/activities/home-week-grid.js:589 |  |
+| homeGridApplyWidths | frontend/activities/home-week-grid.js:601 |  |
+| homeGridBindDrag | frontend/activities/home-week-grid.js:632 |  |
 | homeGridCourses | frontend/activities/home-week-grid.js:200 |  |
 | homeGridDateLabel | frontend/activities/home-week-grid.js:115 |  |
-| homeGridDetailHtml | frontend/activities/home-week-grid.js:522 |  |
+| homeGridDetailHtml | frontend/activities/home-week-grid.js:524 |  |
 | homeGridDueMs | frontend/activities/home-week-grid.js:129 |  |
 | homeGridEsc | frontend/activities/home-week-grid.js:90 |  |
 | homeGridFindDate | frontend/activities/home-week-grid.js:297 |  |
@@ -2181,27 +2265,27 @@ marker, because duplicate names across files matter here.
 | homeGridHeaderHtml | frontend/activities/home-week-grid.js:429 |  |
 | homeGridIsActiveSurface | frontend/activities/home-week-grid.js:94 |  |
 | homeGridIsNew | frontend/activities/home-week-grid.js:191 |  |
-| homeGridLoadScan | frontend/activities/home-week-grid.js:849 |  |
+| homeGridLoadScan | frontend/activities/home-week-grid.js:859 |  |
 | homeGridMaterialsCount | frontend/activities/home-week-grid.js:453 |  |
-| homeGridMount | frontend/activities/home-week-grid.js:764 |  |
+| homeGridMount | frontend/activities/home-week-grid.js:774 |  |
 | homeGridNextClassHtml | frontend/activities/home-week-grid.js:439 |  |
 | homeGridNoticeRow | frontend/activities/home-week-grid.js:405 |  |
 | homeGridNotices | frontend/activities/home-week-grid.js:161 |  |
-| homeGridOnClick | frontend/activities/home-week-grid.js:721 |  |
+| homeGridOnClick | frontend/activities/home-week-grid.js:731 |  |
 | homeGridOpenUrl | frontend/activities/home-week-grid.js:109 |  |
 | homeGridRelativeWeekday | frontend/activities/home-week-grid.js:249 |  |
-| homeGridRender | frontend/activities/home-week-grid.js:547 |  |
+| homeGridRender | frontend/activities/home-week-grid.js:555 |  |
 | homeGridRenderTicker | frontend/activities/home-week-grid.js:366 |  |
-| homeGridResetLayout | frontend/activities/home-week-grid.js:611 |  |
-| homeGridSaveOrder | frontend/activities/home-week-grid.js:619 |  |
+| homeGridResetLayout | frontend/activities/home-week-grid.js:619 |  |
+| homeGridSaveOrder | frontend/activities/home-week-grid.js:627 |  |
 | homeGridScanNotices | frontend/activities/home-week-grid.js:206 |  |
 | homeGridScanStatus | frontend/activities/home-week-grid.js:422 |  |
-| homeGridScheduleRender | frontend/activities/home-week-grid.js:657 |  |
-| homeGridSetOn | frontend/activities/home-week-grid.js:662 |  |
+| homeGridScheduleRender | frontend/activities/home-week-grid.js:665 |  |
+| homeGridSetOn | frontend/activities/home-week-grid.js:670 |  |
 | homeGridT | frontend/activities/home-week-grid.js:82 |  |
 | homeGridTaskList | frontend/activities/home-week-grid.js:138 |  |
 | homeGridTaskRow | frontend/activities/home-week-grid.js:389 |  |
-| homeGridToggleWidth | frontend/activities/home-week-grid.js:602 |  |
+| homeGridToggleWidth | frontend/activities/home-week-grid.js:610 |  |
 | homeGridUpcomingAlerts | frontend/activities/home-week-grid.js:312 |  |
 | homeGridWeek | frontend/activities/home-week-grid.js:98 |  |
 | homeNoticeAbsUrl | backend/fetchers/notice-wide-scan.js:27 |  |
@@ -2347,6 +2431,39 @@ marker, because duplicate names across files matter here.
 | onDateFilterChanged | frontend/activities/tabs-sort-and-date-range.js:331 |  |
 | onLanguageChange | frontend/boot/popup-boot-1.js:6 | dup |
 | onLanguageChange | frontend/boot/popup-boot-6.js:900 | dup |
+| onlineClassAddDays | backend/sync/online-class-detect.js:55 |  |
+| onlineClassAnalyze | backend/sync/online-class-detect.js:67 |  |
+| onlineClassBuildWeek | backend/sync/online-class-detect.js:276 |  |
+| onlineClassDateKey | backend/sync/online-class-detect.js:41 |  |
+| onlineClassDay0 | backend/sync/online-class-detect.js:45 |  |
+| onlineClassExplicitDates | backend/sync/online-class-detect.js:115 |  |
+| onlineClassFetchBodies | backend/sync/online-class-detect.js:341 |  |
+| onlineClassLoad | backend/sync/online-class-detect.js:322 |  |
+| onlineClassMonday | backend/sync/online-class-detect.js:49 |  |
+| onlineClassNearYear | backend/sync/online-class-detect.js:107 |  |
+| onlineClassNormCode | backend/sync/online-class-detect.js:60 |  |
+| onlineClassPostText | backend/sync/online-class-detect.js:333 |  |
+| onlineClassScope | backend/sync/online-class-detect.js:220 |  |
+| onlineClassSessionKey | backend/sync/online-class-detect.js:267 |  |
+| onlineClassSnippet | backend/sync/online-class-detect.js:89 |  |
+| onlineClassVenueIsOnline | backend/sync/online-class-detect.js:262 |  |
+| onlineClassWeekdayDates | backend/sync/online-class-detect.js:156 |  |
+| onlineClassWeekMondays | backend/sync/online-class-detect.js:201 |  |
+| onlineDetailHtml | frontend/activities/online-class-tile.js:141 |  |
+| onlineTileAction | frontend/activities/online-class-tile.js:176 |  |
+| onlineTileBadge | frontend/activities/online-class-tile.js:89 |  |
+| onlineTileEsc | frontend/activities/online-class-tile.js:52 |  |
+| onlineTileFetchBodies | frontend/activities/online-class-tile.js:202 |  |
+| onlineTileHtml | frontend/activities/online-class-tile.js:96 |  |
+| onlineTileInit | frontend/activities/online-class-tile.js:218 |  |
+| onlineTileNotices | frontend/activities/online-class-tile.js:65 |  |
+| onlineTileRow | frontend/activities/online-class-tile.js:119 |  |
+| onlineTileRows | frontend/activities/online-class-tile.js:83 |  |
+| onlineTileSaveOverrides | frontend/activities/online-class-tile.js:164 |  |
+| onlineTileSessions | frontend/activities/online-class-tile.js:56 |  |
+| onlineTileSourceText | frontend/activities/online-class-tile.js:112 |  |
+| onlineTileT | frontend/activities/online-class-tile.js:43 |  |
+| onlineTileWeekStart | frontend/activities/online-class-tile.js:77 |  |
 | openAnnouncementModal | frontend/modals/announcements-and-tests.js:668 |  |
 | openDetachedWindow | frontend/surfaces/modes-and-windows.js:98 |  |
 | openFileInspector | popup/modules/materials.js:208 |  |
@@ -2357,6 +2474,29 @@ marker, because duplicate names across files matter here.
 | openPptxFullReader | frontend/materials/materials-preview.js:638 |  |
 | openSpectrumLogin | frontend/boot/popup-boot-6.js:392 |  |
 | openTestDetailsModal | frontend/modals/announcements-and-tests.js:500 |  |
+| overdueDetailHtml | frontend/activities/overdue-tile.js:148 |  |
+| overdueEntryFresh | backend/fetchers/overdue-status.js:132 |  |
+| overdueFetchOne | backend/fetchers/overdue-status.js:139 |  |
+| overdueIsAssignUrl | backend/fetchers/overdue-status.js:118 |  |
+| overdueLoadCache | backend/fetchers/overdue-status.js:122 |  |
+| overdueParseAssignPage | backend/fetchers/overdue-status.js:88 |  |
+| overdueParseDate | backend/fetchers/overdue-status.js:34 |  |
+| overdueReadRows | backend/fetchers/overdue-status.js:72 |  |
+| overdueRefreshStatuses | backend/fetchers/overdue-status.js:157 |  |
+| overdueTileAction | frontend/activities/overdue-tile.js:185 |  |
+| overdueTileEsc | frontend/activities/overdue-tile.js:49 |  |
+| overdueTileGroups | frontend/activities/overdue-tile.js:89 |  |
+| overdueTileHtml | frontend/activities/overdue-tile.js:110 |  |
+| overdueTileInit | frontend/activities/overdue-tile.js:190 |  |
+| overdueTileList | frontend/activities/overdue-tile.js:66 |  |
+| overdueTileReason | frontend/activities/overdue-tile.js:122 |  |
+| overdueTileRefresh | frontend/activities/overdue-tile.js:161 |  |
+| overdueTileRerender | frontend/activities/overdue-tile.js:157 |  |
+| overdueTileRow | frontend/activities/overdue-tile.js:133 |  |
+| overdueTileSpan | frontend/activities/overdue-tile.js:53 |  |
+| overdueTileStatusLine | frontend/activities/overdue-tile.js:102 |  |
+| overdueTileT | frontend/activities/overdue-tile.js:42 |  |
+| overdueTileWhen | frontend/activities/overdue-tile.js:60 |  |
 | parseAttendanceFormDetails | backend/attendance/live-probe.js:17 |  |
 | parseAttendanceSummaryStats | backend/fetchers/attendance.js:3 | dup |
 | parseAttendanceSummaryStats | backend/fetchers/exports.js:13 | dup |

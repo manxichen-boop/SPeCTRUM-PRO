@@ -286,3 +286,31 @@ span.assess-src { cursor: default; }
 .assess-form label { display: flex; flex-direction: column; gap: 3px; font: 600 11px var(--font-sans); color: var(--text-secondary); }
 .assess-form .pref-select { padding: 4px 8px; font-size: 12px; }
 .assess-form-btns { display: flex; justify-content: flex-end; gap: 6px; }
+
+/* Overdue tile (frontend/activities/overdue-tile.js) */
+.overdue-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 2px; }
+.overdue-chip { border-radius: 999px; padding: 1px 8px; font: 700 10.5px var(--font-sans); background: var(--bg-subtle); color: var(--text-secondary); }
+.overdue-chip-open { background: var(--signal-attendance-bg, var(--bg-subtle)); color: var(--signal-attendance-text, var(--text-primary)); }
+.overdue-chip-closed { background: var(--signal-urgent-bg, var(--bg-subtle)); color: var(--signal-urgent, var(--text-primary)); }
+.overdue-group-open { color: var(--signal-attendance-text, var(--text-secondary)); }
+.overdue-group-closed { color: var(--signal-urgent, var(--text-secondary)); }
+.overdue-row { cursor: pointer; }
+.overdue-row.overdue-open { border-left: 3px solid var(--signal-attendance, #10B981); }
+.overdue-row.overdue-closed { border-left: 3px solid var(--signal-urgent, #EF4444); opacity: 0.85; }
+.overdue-row.overdue-unknown { border-left: 3px solid var(--border-medium); }
+.overdue-reason { font-weight: 600; }
+.overdue-arrow { align-self: center; color: var(--text-muted); font-size: 12px; }
+
+/* Online-class tile (frontend/activities/online-class-tile.js) */
+.online-badge { flex-shrink: 0; align-self: flex-start; border: 1px solid transparent; border-radius: 999px; padding: 1px 8px; font: 700 10.5px/16px var(--font-sans); white-space: nowrap; }
+button.online-badge { cursor: pointer; }
+.home-mini-list .online-badge { margin-right: 5px; padding: 0 6px; font-size: 9.5px; line-height: 15px; }
+.online-badge-online { background: var(--signal-notice-bg, #DBEAFE); color: var(--signal-notice-text, #1D4ED8); }
+.online-badge-offline { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-subtle); }
+.online-badge.is-manual { border-style: dashed; border-color: currentColor; }
+.online-evidence { margin-top: 4px; font: italic 500 11px/1.45 var(--font-sans); color: var(--text-secondary); word-break: break-word; }
+.online-join { margin-top: 5px; }
+.online-row.is-past { opacity: 0.6; }
+.online-past { font: 600 10px var(--font-sans); color: var(--text-muted); }
+.online-today { color: var(--text-primary); }
+.online-reset { margin-top: 8px; }
