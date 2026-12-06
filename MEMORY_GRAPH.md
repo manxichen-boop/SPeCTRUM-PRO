@@ -26,6 +26,7 @@ For a single function, look it up in `dev/function-index.md`.
 | `spectrum_extension/frontend/ai-tutor/` | AI Tutor dialog (task picker, chat / study notes / mind map), AI slide notes, AI Preferences card, strings, Markdown and mind map rendering |
 | `spectrum_extension/frontend/content/` | Content script and its CSS, injected on spectrum.um.edu.my |
 | `spectrum_extension/frontend/styles/` | All popup CSS as `NN-name.css` in feature subfolders; `NN` is the load order |
+| `spectrum_extension/frontend/styles/calendar/` | Full-tab calendar month view stylesheet: toolbar, day cells, event lines, day panel layout |
 | `spectrum_extension/backend/background/` | Service worker: auto-attendance alarm, notifications, file preview, form submit |
 | `spectrum_extension/backend/fetchers/` | Scrapers for spectrum.um.edu.my (courses, materials, announcements, assignments, attendance) |
 | `spectrum_extension/backend/sync/` | Cache boot, login watcher, sync progress, `refreshActivities` |
