@@ -76,6 +76,7 @@ Tired of navigating nested folders and disjointed course pages? SPeCTRUM Pro uni
 #### 📥 Save This Week's Materials
 - **This Week** button in Materials (and a home-grid tile) finds the current week's slides and tutorials across all courses and saves them into a folder you choose: `Course / Week NN / file`.
 - Choose the save folder in **Preferences**, and whether to keep **PDF**, **PPTX** or **both** when a file exists in both formats (PDF by default).
+- **Skips files you already have**: before downloading it searches the save folder, every subfolder in it (any depth, any layout such as `Semester / Course / slides /`) and the Material status folders. Files found there show **Have** with their path and start unticked; tick one to download it again. Names match loosely: `Lecture 3.pptx.pdf`, `Lecture 3 (1).pdf`, `Lecture_3 - Copy.pdf` and `Lecture 3（副本）.pdf` all count as `Lecture 3`. A PPTX on disk counts for a PDF on Moodle, unless you keep **both** formats. The one-click weekly routine skips them too.
 
 #### ✨ AI Tutor (bring your own API key)
 - **Assignment tutoring**: reads the task page and its attachments, then guides you step by step (it coaches, it does not hand out answers). Chat, study-notes and mind-map modes.

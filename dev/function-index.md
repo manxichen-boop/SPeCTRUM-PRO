@@ -18,7 +18,7 @@ Output is deterministic (sorted, no timestamps).
 | metric | count |
 |---|---|
 | files indexed | 100 |
-| functions listed | 905 |
+| functions listed | 916 |
 | window.* exports listed | 141 |
 | parse errors | 0 |
 
@@ -317,24 +317,28 @@ Lines: 247
 
 ### backend/materials/material-status.js
 
-Lines: 204
+Lines: 308
 
 | name | line | where |
 |---|---|---|
-| matStatusAllRoots | 104 | top-level |
-| matStatusBuild | 188 | top-level |
-| matStatusCandidates | 31 | top-level |
-| matStatusEnsureRead | 120 | top-level |
-| matStatusGetRoots | 93 | top-level |
-| matStatusHasNote | 83 | top-level |
-| matStatusLoadLogs | 43 | top-level |
-| matStatusNorm | 21 | top-level |
-| matStatusOfFile | 171 | top-level |
-| matStatusRecordDownload | 64 | top-level |
-| matStatusRecordNote | 74 | top-level |
-| matStatusScan | 136 | top-level |
-| matStatusSetRoots | 99 | top-level |
-| matStatusTrim | 56 | top-level |
+| matStatusAllRoots | 136 | top-level |
+| matStatusBuild | 228 | top-level |
+| matStatusCandidates | 63 | top-level |
+| matStatusEnsureRead | 152 | top-level |
+| matStatusEnsureScan | 252 | top-level |
+| matStatusFindLocal | 279 | top-level |
+| matStatusFormatGroup | 55 | top-level |
+| matStatusGetRoots | 125 | top-level |
+| matStatusHasNote | 115 | top-level |
+| matStatusLoadLogs | 75 | top-level |
+| matStatusLooseNorm | 37 | top-level |
+| matStatusNorm | 24 | top-level |
+| matStatusOfFile | 211 | top-level |
+| matStatusRecordDownload | 96 | top-level |
+| matStatusRecordNote | 106 | top-level |
+| matStatusScan | 168 | top-level |
+| matStatusSetRoots | 131 | top-level |
+| matStatusTrim | 88 | top-level |
 
 ### backend/materials/moodle-files.js
 
@@ -1328,61 +1332,68 @@ Lines: 1160
 
 ### frontend/materials/materials-weekly-download.js
 
-Lines: 556
+Lines: 692
 
 | name | line | where |
 |---|---|---|
-| weeklyMatBindEntryButton | 538 | top-level |
-| weeklyMatBindPrefFolder | 108 | top-level |
-| weeklyMatCanPickFolder | 64 | top-level |
-| weeklyMatCourses | 24 | top-level |
-| weeklyMatDownloadMatches | 461 | top-level |
-| weeklyMatEnsureDialog | 164 | top-level |
-| weeklyMatEnsureFolderPermission | 151 | top-level |
-| weeklyMatFallbackRoot | 403 | top-level |
-| weeklyMatFetchEntry | 440 | top-level |
-| weeklyMatFileKey | 249 | top-level |
-| weeklyMatFormatDate | 261 | top-level |
-| weeklyMatGetSubdir | 416 | top-level |
-| weeklyMatIdbGet | 39 | top-level |
-| weeklyMatIdbOpen | 30 | top-level |
-| weeklyMatIdbSet | 52 | top-level |
-| weeklyMatIsPopupSurface | 159 | top-level |
-| weeklyMatOpenDialog | 376 | top-level |
-| weeklyMatPickFolder | 69 | top-level |
-| weeklyMatRenderFolderRow | 275 | top-level |
-| weeklyMatRenderList | 302 | top-level |
-| weeklyMatRenderPrefFolder | 79 | top-level |
-| weeklyMatRenderStaticText | 265 | top-level |
-| weeklyMatRunScan | 364 | top-level |
-| weeklyMatSelectedMatches | 257 | top-level |
-| weeklyMatSetProgress | 407 | top-level |
-| weeklyMatShiftWeek | 241 | top-level |
-| weeklyMatStartDownload | 510 | top-level |
-| weeklyMatT | 20 | top-level |
-| weeklyMatUpdateStartButton | 294 | top-level |
-| weeklyMatVisibleMatches | 253 | top-level |
-| weeklyMatWriteFile | 425 | top-level |
+| weeklyMatApplyLocal | 58 | top-level |
+| weeklyMatBindEntryButton | 674 | top-level |
+| weeklyMatBindPrefFolder | 203 | top-level |
+| weeklyMatCanPickFolder | 157 | top-level |
+| weeklyMatCheckLocal | 87 | top-level |
+| weeklyMatCourses | 117 | top-level |
+| weeklyMatDownloadMatches | 581 | top-level |
+| weeklyMatEnsureDialog | 259 | top-level |
+| weeklyMatEnsureFolderPermission | 246 | top-level |
+| weeklyMatFallbackRoot | 523 | top-level |
+| weeklyMatFetchEntry | 560 | top-level |
+| weeklyMatFileKey | 355 | top-level |
+| weeklyMatFormatDate | 367 | top-level |
+| weeklyMatGetSubdir | 536 | top-level |
+| weeklyMatHaveT | 39 | top-level |
+| weeklyMatIdbGet | 132 | top-level |
+| weeklyMatIdbOpen | 123 | top-level |
+| weeklyMatIdbSet | 145 | top-level |
+| weeklyMatIsPopupSurface | 254 | top-level |
+| weeklyMatLocalOf | 52 | top-level |
+| weeklyMatOpenDialog | 492 | top-level |
+| weeklyMatPickFolder | 162 | top-level |
+| weeklyMatRenderFolderRow | 381 | top-level |
+| weeklyMatRenderList | 408 | top-level |
+| weeklyMatRenderLocalRow | 70 | top-level |
+| weeklyMatRenderPrefFolder | 174 | top-level |
+| weeklyMatRenderStaticText | 371 | top-level |
+| weeklyMatRunScan | 480 | top-level |
+| weeklyMatSelectedMatches | 363 | top-level |
+| weeklyMatSetProgress | 527 | top-level |
+| weeklyMatShiftWeek | 345 | top-level |
+| weeklyMatShortPath | 47 | top-level |
+| weeklyMatStartDownload | 630 | top-level |
+| weeklyMatT | 113 | top-level |
+| weeklyMatUpdateStartButton | 400 | top-level |
+| weeklyMatVisibleMatches | 359 | top-level |
+| weeklyMatWriteFile | 545 | top-level |
 
 ### frontend/materials/weekly-routine.js
 
-Lines: 363
+Lines: 407
 
 | name | line | where |
 |---|---|---|
-| weeklyRoutineBindEntry | 352 | top-level |
-| weeklyRoutineContinueNotes | 298 | top-level |
-| weeklyRoutineEnsureDialog | 59 | top-level |
-| weeklyRoutineEsc | 55 | top-level |
-| weeklyRoutineFinish | 343 | top-level |
-| weeklyRoutineLog | 121 | top-level |
-| weeklyRoutineMakeNotes | 309 | top-level |
-| weeklyRoutineOpen | 188 | top-level |
-| weeklyRoutinePickSlideEntries | 213 | top-level |
-| weeklyRoutineRenderPlan | 132 | top-level |
-| weeklyRoutineRun | 226 | top-level |
-| weeklyRoutineShiftWeek | 115 | top-level |
-| weeklyRoutineT | 48 | top-level |
+| weeklyRoutineBindEntry | 396 | top-level |
+| weeklyRoutineContinueNotes | 342 | top-level |
+| weeklyRoutineEnsureDialog | 73 | top-level |
+| weeklyRoutineEsc | 69 | top-level |
+| weeklyRoutineFinish | 387 | top-level |
+| weeklyRoutineLog | 135 | top-level |
+| weeklyRoutineMakeNotes | 353 | top-level |
+| weeklyRoutineOpen | 211 | top-level |
+| weeklyRoutinePickSlideEntries | 237 | top-level |
+| weeklyRoutineRenderPlan | 146 | top-level |
+| weeklyRoutineRun | 250 | top-level |
+| weeklyRoutineShiftWeek | 129 | top-level |
+| weeklyRoutineSplitHave | 52 | top-level |
+| weeklyRoutineT | 62 | top-level |
 
 ### frontend/modals/about-search-misc.js
 
@@ -2390,36 +2401,40 @@ marker, because duplicate names across files matter here.
 | materialsUpdateParentCourseCheckbox | frontend/materials/materials-download-and-filters.js:206 |  |
 | materialsUpdateParentSectionCheckbox | frontend/materials/materials-download-and-filters.js:195 |  |
 | materialsUpdateSelectAllButtonState | frontend/materials/materials-tree.js:1032 |  |
-| matStatusAllRoots | backend/materials/material-status.js:104 |  |
+| matStatusAllRoots | backend/materials/material-status.js:136 |  |
 | matStatusBindEntry | frontend/materials/material-status-ui.js:338 |  |
-| matStatusBuild | backend/materials/material-status.js:188 |  |
-| matStatusCandidates | backend/materials/material-status.js:31 |  |
+| matStatusBuild | backend/materials/material-status.js:228 |  |
+| matStatusCandidates | backend/materials/material-status.js:63 |  |
 | matStatusDownloadSelected | frontend/materials/material-status-ui.js:274 |  |
 | matStatusEnsureDialog | frontend/materials/material-status-ui.js:58 |  |
-| matStatusEnsureRead | backend/materials/material-status.js:120 |  |
+| matStatusEnsureRead | backend/materials/material-status.js:152 |  |
+| matStatusEnsureScan | backend/materials/material-status.js:252 |  |
 | matStatusEsc | frontend/materials/material-status-ui.js:46 |  |
-| matStatusGetRoots | backend/materials/material-status.js:93 |  |
-| matStatusHasNote | backend/materials/material-status.js:83 |  |
+| matStatusFindLocal | backend/materials/material-status.js:279 |  |
+| matStatusFormatGroup | backend/materials/material-status.js:55 |  |
+| matStatusGetRoots | backend/materials/material-status.js:125 |  |
+| matStatusHasNote | backend/materials/material-status.js:115 |  |
 | matStatusIsSlide | frontend/materials/material-status-ui.js:50 |  |
-| matStatusLoadLogs | backend/materials/material-status.js:43 |  |
-| matStatusNorm | backend/materials/material-status.js:21 |  |
+| matStatusLoadLogs | backend/materials/material-status.js:75 |  |
+| matStatusLooseNorm | backend/materials/material-status.js:37 |  |
+| matStatusNorm | backend/materials/material-status.js:24 |  |
 | matStatusNotesSelected | frontend/materials/material-status-ui.js:311 |  |
-| matStatusOfFile | backend/materials/material-status.js:171 |  |
+| matStatusOfFile | backend/materials/material-status.js:211 |  |
 | matStatusOpen | frontend/materials/material-status-ui.js:111 |  |
 | matStatusProgress | frontend/materials/material-status-ui.js:269 |  |
-| matStatusRecordDownload | backend/materials/material-status.js:64 |  |
-| matStatusRecordNote | backend/materials/material-status.js:74 |  |
+| matStatusRecordDownload | backend/materials/material-status.js:96 |  |
+| matStatusRecordNote | backend/materials/material-status.js:106 |  |
 | matStatusRefresh | frontend/materials/material-status-ui.js:132 |  |
 | matStatusRenderList | frontend/materials/material-status-ui.js:205 |  |
 | matStatusRenderRoots | frontend/materials/material-status-ui.js:140 |  |
 | matStatusRescan | frontend/materials/material-status-ui.js:184 |  |
 | matStatusRootsClick | frontend/materials/material-status-ui.js:157 |  |
 | matStatusRowKey | frontend/materials/material-status-ui.js:54 |  |
-| matStatusScan | backend/materials/material-status.js:136 |  |
+| matStatusScan | backend/materials/material-status.js:168 |  |
 | matStatusSelectedRows | frontend/materials/material-status-ui.js:255 |  |
-| matStatusSetRoots | backend/materials/material-status.js:99 |  |
+| matStatusSetRoots | backend/materials/material-status.js:131 |  |
 | matStatusT | frontend/materials/material-status-ui.js:39 |  |
-| matStatusTrim | backend/materials/material-status.js:56 |  |
+| matStatusTrim | backend/materials/material-status.js:88 |  |
 | matStatusUpdateButtons | frontend/materials/material-status-ui.js:259 |  |
 | matStatusVisibleRows | frontend/materials/material-status-ui.js:196 |  |
 | navigateTimelineMonth | frontend/activities/lists-and-timeline.js:1026 |  |
@@ -2772,60 +2787,67 @@ marker, because duplicate names across files matter here.
 | updateVerticalTracker | frontend/timetable/timetable-grid.js:679 |  |
 | updateWallpaperPrefUi | popup/modules/liquid-glass.js:288 |  |
 | weeklyMatApplyFormatPreference | backend/materials/week-matching.js:200 |  |
-| weeklyMatBindEntryButton | frontend/materials/materials-weekly-download.js:538 |  |
-| weeklyMatBindPrefFolder | frontend/materials/materials-weekly-download.js:108 |  |
-| weeklyMatCanPickFolder | frontend/materials/materials-weekly-download.js:64 |  |
+| weeklyMatApplyLocal | frontend/materials/materials-weekly-download.js:58 |  |
+| weeklyMatBindEntryButton | frontend/materials/materials-weekly-download.js:674 |  |
+| weeklyMatBindPrefFolder | frontend/materials/materials-weekly-download.js:203 |  |
+| weeklyMatCanPickFolder | frontend/materials/materials-weekly-download.js:157 |  |
+| weeklyMatCheckLocal | frontend/materials/materials-weekly-download.js:87 |  |
 | weeklyMatClassifyFile | backend/materials/week-matching.js:127 |  |
-| weeklyMatCourses | frontend/materials/materials-weekly-download.js:24 |  |
+| weeklyMatCourses | frontend/materials/materials-weekly-download.js:117 |  |
 | weeklyMatDocBaseName | backend/materials/week-matching.js:190 |  |
 | weeklyMatDocKind | backend/materials/week-matching.js:181 |  |
-| weeklyMatDownloadMatches | frontend/materials/materials-weekly-download.js:461 |  |
-| weeklyMatEnsureDialog | frontend/materials/materials-weekly-download.js:164 |  |
-| weeklyMatEnsureFolderPermission | frontend/materials/materials-weekly-download.js:151 |  |
+| weeklyMatDownloadMatches | frontend/materials/materials-weekly-download.js:581 |  |
+| weeklyMatEnsureDialog | frontend/materials/materials-weekly-download.js:259 |  |
+| weeklyMatEnsureFolderPermission | frontend/materials/materials-weekly-download.js:246 |  |
 | weeklyMatExtractDateRange | backend/materials/week-matching.js:90 |  |
 | weeklyMatExtractWeekNumbers | backend/materials/week-matching.js:54 |  |
-| weeklyMatFallbackRoot | frontend/materials/materials-weekly-download.js:403 |  |
-| weeklyMatFetchEntry | frontend/materials/materials-weekly-download.js:440 |  |
-| weeklyMatFileKey | frontend/materials/materials-weekly-download.js:249 |  |
+| weeklyMatFallbackRoot | frontend/materials/materials-weekly-download.js:523 |  |
+| weeklyMatFetchEntry | frontend/materials/materials-weekly-download.js:560 |  |
+| weeklyMatFileKey | frontend/materials/materials-weekly-download.js:355 |  |
 | weeklyMatFindWeekFiles | backend/materials/week-matching.js:138 |  |
-| weeklyMatFormatDate | frontend/materials/materials-weekly-download.js:261 |  |
-| weeklyMatGetSubdir | frontend/materials/materials-weekly-download.js:416 |  |
+| weeklyMatFormatDate | frontend/materials/materials-weekly-download.js:367 |  |
+| weeklyMatGetSubdir | frontend/materials/materials-weekly-download.js:536 |  |
 | weeklyMatGetWeekRange | backend/materials/week-matching.js:30 |  |
-| weeklyMatIdbGet | frontend/materials/materials-weekly-download.js:39 |  |
-| weeklyMatIdbOpen | frontend/materials/materials-weekly-download.js:30 |  |
-| weeklyMatIdbSet | frontend/materials/materials-weekly-download.js:52 |  |
-| weeklyMatIsPopupSurface | frontend/materials/materials-weekly-download.js:159 |  |
+| weeklyMatHaveT | frontend/materials/materials-weekly-download.js:39 |  |
+| weeklyMatIdbGet | frontend/materials/materials-weekly-download.js:132 |  |
+| weeklyMatIdbOpen | frontend/materials/materials-weekly-download.js:123 |  |
+| weeklyMatIdbSet | frontend/materials/materials-weekly-download.js:145 |  |
+| weeklyMatIsPopupSurface | frontend/materials/materials-weekly-download.js:254 |  |
 | weeklyMatLoadPreferredFormat | backend/materials/week-matching.js:171 |  |
+| weeklyMatLocalOf | frontend/materials/materials-weekly-download.js:52 |  |
 | weeklyMatMondayOf | backend/materials/week-matching.js:21 |  |
-| weeklyMatOpenDialog | frontend/materials/materials-weekly-download.js:376 |  |
-| weeklyMatPickFolder | frontend/materials/materials-weekly-download.js:69 |  |
-| weeklyMatRenderFolderRow | frontend/materials/materials-weekly-download.js:275 |  |
-| weeklyMatRenderList | frontend/materials/materials-weekly-download.js:302 |  |
-| weeklyMatRenderPrefFolder | frontend/materials/materials-weekly-download.js:79 |  |
-| weeklyMatRenderStaticText | frontend/materials/materials-weekly-download.js:265 |  |
+| weeklyMatOpenDialog | frontend/materials/materials-weekly-download.js:492 |  |
+| weeklyMatPickFolder | frontend/materials/materials-weekly-download.js:162 |  |
+| weeklyMatRenderFolderRow | frontend/materials/materials-weekly-download.js:381 |  |
+| weeklyMatRenderList | frontend/materials/materials-weekly-download.js:408 |  |
+| weeklyMatRenderLocalRow | frontend/materials/materials-weekly-download.js:70 |  |
+| weeklyMatRenderPrefFolder | frontend/materials/materials-weekly-download.js:174 |  |
+| weeklyMatRenderStaticText | frontend/materials/materials-weekly-download.js:371 |  |
 | weeklyMatResolveYear | backend/materials/week-matching.js:78 |  |
-| weeklyMatRunScan | frontend/materials/materials-weekly-download.js:364 |  |
-| weeklyMatSelectedMatches | frontend/materials/materials-weekly-download.js:257 |  |
-| weeklyMatSetProgress | frontend/materials/materials-weekly-download.js:407 |  |
-| weeklyMatShiftWeek | frontend/materials/materials-weekly-download.js:241 |  |
-| weeklyMatStartDownload | frontend/materials/materials-weekly-download.js:510 |  |
-| weeklyMatT | frontend/materials/materials-weekly-download.js:20 |  |
-| weeklyMatUpdateStartButton | frontend/materials/materials-weekly-download.js:294 |  |
-| weeklyMatVisibleMatches | frontend/materials/materials-weekly-download.js:253 |  |
-| weeklyMatWriteFile | frontend/materials/materials-weekly-download.js:425 |  |
-| weeklyRoutineBindEntry | frontend/materials/weekly-routine.js:352 |  |
-| weeklyRoutineContinueNotes | frontend/materials/weekly-routine.js:298 |  |
-| weeklyRoutineEnsureDialog | frontend/materials/weekly-routine.js:59 |  |
-| weeklyRoutineEsc | frontend/materials/weekly-routine.js:55 |  |
-| weeklyRoutineFinish | frontend/materials/weekly-routine.js:343 |  |
-| weeklyRoutineLog | frontend/materials/weekly-routine.js:121 |  |
-| weeklyRoutineMakeNotes | frontend/materials/weekly-routine.js:309 |  |
-| weeklyRoutineOpen | frontend/materials/weekly-routine.js:188 |  |
-| weeklyRoutinePickSlideEntries | frontend/materials/weekly-routine.js:213 |  |
-| weeklyRoutineRenderPlan | frontend/materials/weekly-routine.js:132 |  |
-| weeklyRoutineRun | frontend/materials/weekly-routine.js:226 |  |
-| weeklyRoutineShiftWeek | frontend/materials/weekly-routine.js:115 |  |
-| weeklyRoutineT | frontend/materials/weekly-routine.js:48 |  |
+| weeklyMatRunScan | frontend/materials/materials-weekly-download.js:480 |  |
+| weeklyMatSelectedMatches | frontend/materials/materials-weekly-download.js:363 |  |
+| weeklyMatSetProgress | frontend/materials/materials-weekly-download.js:527 |  |
+| weeklyMatShiftWeek | frontend/materials/materials-weekly-download.js:345 |  |
+| weeklyMatShortPath | frontend/materials/materials-weekly-download.js:47 |  |
+| weeklyMatStartDownload | frontend/materials/materials-weekly-download.js:630 |  |
+| weeklyMatT | frontend/materials/materials-weekly-download.js:113 |  |
+| weeklyMatUpdateStartButton | frontend/materials/materials-weekly-download.js:400 |  |
+| weeklyMatVisibleMatches | frontend/materials/materials-weekly-download.js:359 |  |
+| weeklyMatWriteFile | frontend/materials/materials-weekly-download.js:545 |  |
+| weeklyRoutineBindEntry | frontend/materials/weekly-routine.js:396 |  |
+| weeklyRoutineContinueNotes | frontend/materials/weekly-routine.js:342 |  |
+| weeklyRoutineEnsureDialog | frontend/materials/weekly-routine.js:73 |  |
+| weeklyRoutineEsc | frontend/materials/weekly-routine.js:69 |  |
+| weeklyRoutineFinish | frontend/materials/weekly-routine.js:387 |  |
+| weeklyRoutineLog | frontend/materials/weekly-routine.js:135 |  |
+| weeklyRoutineMakeNotes | frontend/materials/weekly-routine.js:353 |  |
+| weeklyRoutineOpen | frontend/materials/weekly-routine.js:211 |  |
+| weeklyRoutinePickSlideEntries | frontend/materials/weekly-routine.js:237 |  |
+| weeklyRoutineRenderPlan | frontend/materials/weekly-routine.js:146 |  |
+| weeklyRoutineRun | frontend/materials/weekly-routine.js:250 |  |
+| weeklyRoutineShiftWeek | frontend/materials/weekly-routine.js:129 |  |
+| weeklyRoutineSplitHave | frontend/materials/weekly-routine.js:52 |  |
+| weeklyRoutineT | frontend/materials/weekly-routine.js:62 |  |
 | wrapCanvasTitle | backend/timetable/timetable-data.js:230 |  |
 | zoomInPreview | frontend/materials/materials-preview.js:946 |  |
 | zoomOutPreview | frontend/materials/materials-preview.js:951 |  |

@@ -15,7 +15,8 @@ const WEEKLY_ROUTINE_I18N = {
     notePerm: 'Allow the notes folder to continue', noteSkip: 'Already has a note: {name}',
     noteWork: 'Note {i}/{n} · {name}', noteOk: 'Note saved: {path}', noteFail: 'Note failed: {name} · {err}',
     done: 'Done. {notes} new notes, {skipped} skipped, {failed} failed.', noSlides: 'No slides this week to make notes from.',
-    estimate: 'About {n} AI calls'
+    estimate: 'About {n} AI calls', have: '{n} already in your folders (all subfolders searched), not downloaded again',
+    haveUnchecked: 'Folders not checked yet: files you already have are found when you press Start', dlHave: 'Already in your folders, skipped: {n}'
   },
   zh: {
     title: '本周流程', week: '第 {n} 周', current: '本周',
@@ -27,7 +28,8 @@ const WEEKLY_ROUTINE_I18N = {
     notePerm: '授权笔记文件夹并继续', noteSkip: '已有笔记，跳过：{name}',
     noteWork: '生成笔记 {i}/{n} · {name}', noteOk: '笔记已保存：{path}', noteFail: '笔记失败：{name} · {err}',
     done: '完成。新笔记 {notes} 份，跳过 {skipped} 份，失败 {failed} 份。', noSlides: '这周没有可以生成笔记的课件。',
-    estimate: '约 {n} 次 AI 调用'
+    estimate: '约 {n} 次 AI 调用', have: '其中 {n} 个你的文件夹里已经有了（已搜索所有子文件夹），不会重复下载',
+    haveUnchecked: '还没检查文件夹：点开始时会先找出你已经有的文件', dlHave: '文件夹里已有，跳过 {n} 个'
   },
   bm: {
     title: 'Rutin mingguan', week: 'Minggu {n}', current: 'minggu ini',
@@ -39,11 +41,23 @@ const WEEKLY_ROUTINE_I18N = {
     notePerm: 'Benarkan folder nota untuk teruskan', noteSkip: 'Sudah ada nota: {name}',
     noteWork: 'Nota {i}/{n} · {name}', noteOk: 'Nota disimpan: {path}', noteFail: 'Nota gagal: {name} · {err}',
     done: 'Selesai. {notes} nota baharu, {skipped} dilangkau, {failed} gagal.', noSlides: 'Tiada slaid minggu ini untuk dijadikan nota.',
-    estimate: 'Kira-kira {n} panggilan AI'
+    estimate: 'Kira-kira {n} panggilan AI', have: '{n} sudah ada dalam folder anda, tidak dimuat turun semula',
+    haveUnchecked: 'Folder belum disemak: fail sedia ada dicari bila anda tekan Mula', dlHave: 'Sudah ada, dilangkau: {n}'
   }
 };
 
-let weeklyRoutineState = { weekNum: null, matches: [], busy: false, abort: null, makeNotes: true, pendingNotes: null };
+let weeklyRoutineState = { weekNum: null, matches: [], busy: false, abort: null, makeNotes: true, pendingNotes: null, scanned: false };
+
+// Matches already on disk (any subfolder of the save / notes / Material status folders).
+function weeklyRoutineSplitHave(matches, preferred) {
+  const have = [];
+  const todo = [];
+  matches.forEach((m) => {
+    const local = (typeof matStatusFindLocal === 'function' && m.file.type !== 'folder') ? matStatusFindLocal(m.file, preferred) : null;
+    if (local && !local.partial) have.push(m); else todo.push(m);
+  });
+  return { have, todo };
+}
 
 function weeklyRoutineT(key, params) {
   const lang = (typeof currentLang === 'string' && WEEKLY_ROUTINE_I18N[currentLang]) ? currentLang : 'en';
@@ -162,7 +176,16 @@ async function weeklyRoutineRenderPlan() {
     chk.disabled = !hasKey;
     chk.checked = hasKey && weeklyRoutineState.makeNotes;
   }
-  const n = weeklyRoutineState.matches.length;
+  // Search the folders already allowed this session (once per dialog), then redraw.
+  if (!weeklyRoutineState.scanned && typeof matStatusEnsureScan === 'function') {
+    weeklyRoutineState.scanned = true;
+    matStatusEnsureScan({ request: false }).then((r) => { weeklyRoutineState.scanReady = !!(r && r.cache); weeklyRoutineRenderPlan(); }).catch(() => {});
+  }
+  const split = weeklyRoutineSplitHave(weeklyRoutineState.matches, preferred);
+  const haveLine = split.have.length
+    ? `<div class="wk-dl-sub">${weeklyRoutineEsc(weeklyRoutineT('have', { n: split.have.length }))}</div>`
+    : (weeklyRoutineState.scanReady ? '' : `<div class="wk-dl-sub">${weeklyRoutineEsc(weeklyRoutineT('haveUnchecked'))}</div>`);
+  const n = split.todo.length;
   const byCourse = new Map();
   weeklyRoutineState.matches.forEach((m) => {
     const k = `${m.course.code || ''} ${m.course.title || ''}`.trim();
@@ -171,17 +194,17 @@ async function weeklyRoutineRenderPlan() {
   const courseList = Array.from(byCourse.entries()).map(([k, c]) => `<li>${weeklyRoutineEsc(k)} · ${c}</li>`).join('');
   const notesOn = hasKey && weeklyRoutineState.makeNotes;
   if (plan) {
-    plan.innerHTML = n === 0
+    plan.innerHTML = weeklyRoutineState.matches.length === 0
       ? `<div class="wk-dl-empty">${weeklyRoutineEsc(weeklyRoutineT('noFiles'))}</div>`
       : `<div class="wr-step">${weeklyRoutineEsc(weeklyRoutineT('stepDl', { n, folder: dlDir ? dlDir.name : (weeklyMatCanPickFolder() ? weeklyRoutineT('noFolder') : weeklyRoutineT('downloads')) }))}</div>
-        <ul class="wr-courses">${courseList}</ul>
+        <ul class="wr-courses">${courseList}</ul>${haveLine}
         <div class="wr-step${notesOn ? '' : ' wr-off'}">${weeklyRoutineEsc(weeklyRoutineT('stepNotes', { folder: notesDir ? notesDir.name : `${weeklyRoutineT('downloads')}/SPeCTRUM Notes` }))}
           ${notesOn ? ` · ${weeklyRoutineEsc(slides.length ? weeklyRoutineT('estimate', { n: slides.length }) : weeklyRoutineT('noSlides'))}` : ''}</div>
         ${hasKey ? '' : `<div class="wk-dl-sub">${weeklyRoutineEsc(weeklyRoutineT('noKey'))}</div>`}`;
   }
   if (startBtn) {
     startBtn.textContent = weeklyRoutineT('start');
-    startBtn.disabled = n === 0;
+    startBtn.disabled = weeklyRoutineState.matches.length === 0;
   }
 }
 
@@ -195,6 +218,7 @@ async function weeklyRoutineOpen() {
   const overlay = weeklyRoutineEnsureDialog();
   if (!weeklyRoutineState.busy) {
     weeklyRoutineState.weekNum = weeklyMatGetWeekRange(null).weekNum;
+    weeklyRoutineState.scanned = false;
     const log = document.getElementById('wr-log');
     if (log) log.innerHTML = '';
     const perm = document.getElementById('wr-perm');
@@ -261,14 +285,34 @@ async function weeklyRoutineRun() {
   const log = document.getElementById('wr-log');
   if (log) log.innerHTML = '';
 
+  // Skip what is already on disk: search the folder and all its subfolders first (fresh scans are reused).
+  const preferredFmt = await weeklyMatLoadPreferredFormat();
+  if (root && typeof matStatusEnsureScan === 'function') {
+    try { await matStatusEnsureScan({ request: true }); } catch (e) {}
+  }
+  const split = weeklyRoutineSplitHave(matches, preferredFmt);
   const collected = [];
+  if (split.have.length) weeklyRoutineLog(weeklyRoutineT('dlHave', { n: split.have.length }), 'muted');
   const progress = weeklyRoutineLog('');
-  const res = await weeklyMatDownloadMatches(matches, root, st.weekNum, (i, total, m) => {
+  const res = await weeklyMatDownloadMatches(split.todo, root, st.weekNum, (i, total, m) => {
     if (progress) progress.textContent = weeklyRoutineT('dl', { i: i + 1, n: total, name: m.file.title || '' });
   }, (m, entry) => {
     if (m.category === 'slides') collected.push({ m, entry });
   });
   if (progress) progress.textContent = weeklyRoutineT('dlDone', res);
+
+  // Slides already on disk still need their content for a note: read them from Moodle into memory
+  // (nothing is saved again), only when they have no note yet.
+  if (makeNotes) {
+    for (const m of split.have.filter(x => x.category === 'slides')) {
+      if (st.abort.signal.aborted) break;
+      if (typeof matStatusHasNote === 'function' && await matStatusHasNote(m.file.title)) continue;
+      try {
+        const entries = await weeklyMatFetchEntry(m, materialsDefaultSettings.extensions);
+        entries.forEach(entry => collected.push({ m, entry }));
+      } catch (e) {}
+    }
+  }
 
   if (!makeNotes || st.abort.signal.aborted) {
     weeklyRoutineFinish(null);

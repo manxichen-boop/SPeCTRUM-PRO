@@ -14,8 +14,101 @@
     matches: [],
     dirHandle: null,
     preferredFormat: 'pdf',
-    busy: false
+    busy: false,
+    local: { status: 'idle', text: '', needsPermission: false },  // scan of the folders for files already there
+    autoUnchecked: new Set(),   // keys unchecked because the file is already on disk
+    forced: new Set()           // keys the user ticked again to download anyway
   };
+
+  // Text for the "already on this computer" check (the rest of the dialog uses i18n.js).
+  const WEEKLY_MAT_HAVE_I18N = {
+    en: { have: 'Have', haveOther: 'Other format', foundAt: 'Already at {path}', otherAt: 'Same material in another format at {path}',
+      logged: 'Saved before by SPeCTRUM Pro', scanning: 'Checking your folders for files you already have… {n} files', scanned: '{n} of these are already in your folders (all subfolders searched, {count} files)',
+      scannedNone: 'None of these are in your folders yet ({count} files searched)', needPerm: 'Allow reading your folders to skip files you already have',
+      checkBtn: 'Check my folders', rescanBtn: 'Search again', foundNow: 'Found {n} files you already have and unticked them. Tick any to download again, then press Download.' },
+    zh: { have: '已有', haveOther: '有其他格式', foundAt: '已在 {path}', otherAt: '同一份资料的其他格式在 {path}',
+      logged: 'SPeCTRUM Pro 之前下载过', scanning: '正在查找你文件夹里已有的文件… 已看 {n} 个', scanned: '其中 {n} 个你已经有了（已搜索所有子文件夹，共 {count} 个文件）',
+      scannedNone: '这些文件你的文件夹里都还没有（已搜索 {count} 个文件）', needPerm: '允许读取文件夹后，可以跳过你已经下载过的文件',
+      checkBtn: '检查我的文件夹', rescanBtn: '重新查找', foundNow: '找到 {n} 个你已经有的文件，已取消勾选。想重新下载就勾上，再点一次下载。' },
+    bm: { have: 'Ada', haveOther: 'Format lain', foundAt: 'Sudah ada di {path}', otherAt: 'Bahan sama dalam format lain di {path}',
+      logged: 'Pernah disimpan oleh SPeCTRUM Pro', scanning: 'Menyemak folder anda… {n} fail', scanned: '{n} daripadanya sudah ada dalam folder anda ({count} fail disemak)',
+      scannedNone: 'Belum ada dalam folder anda ({count} fail disemak)', needPerm: 'Benarkan bacaan folder untuk melangkau fail yang sudah ada',
+      checkBtn: 'Semak folder saya', rescanBtn: 'Semak semula', foundNow: '{n} fail sudah ada dan dinyahtanda. Tandakan untuk muat turun semula, kemudian tekan Muat turun.' }
+  };
+
+  function weeklyMatHaveT(key, params) {
+    const lang = (typeof currentLang === 'string' && WEEKLY_MAT_HAVE_I18N[currentLang]) ? currentLang : 'en';
+    let str = WEEKLY_MAT_HAVE_I18N[lang][key] || WEEKLY_MAT_HAVE_I18N.en[key] || key;
+    Object.keys(params || {}).forEach((k) => { str = str.split(`{${k}}`).join(String(params[k])); });
+    return str;
+  }
+
+  // "Root/Sem 1/WIX1001/Week 03/Lecture 3.pdf" -> "…/WIX1001/Week 03/Lecture 3.pdf"
+  function weeklyMatShortPath(path) {
+    const parts = String(path || '').split('/').filter(Boolean);
+    return parts.length > 3 ? `…/${parts.slice(-3).join('/')}` : parts.join('/');
+  }
+
+  function weeklyMatLocalOf(m) {
+    if (!m || !m.file || m.file.type === 'folder' || typeof matStatusFindLocal !== 'function') return null;
+    return matStatusFindLocal(m.file, weeklyMatState.preferredFormat);
+  }
+
+  // Untick files that are already on disk (once per file, so the user can tick them again).
+  function weeklyMatApplyLocal(matches) {
+    let n = 0;
+    matches.forEach((m) => {
+      const key = weeklyMatFileKey(m);
+      const local = weeklyMatLocalOf(m);
+      if (!local || local.partial || weeklyMatState.forced.has(key) || weeklyMatState.autoUnchecked.has(key)) return;
+      weeklyMatState.autoUnchecked.add(key);
+      if (!weeklyMatState.unchecked.has(key)) { weeklyMatState.unchecked.add(key); n++; }
+    });
+    return n;
+  }
+
+  function weeklyMatRenderLocalRow() {
+    const el = document.getElementById('wk-dl-local');
+    if (!el) return;
+    const st = weeklyMatState.local;
+    const visible = weeklyMatVisibleMatches();
+    const have = visible.filter(m => { const l = weeklyMatLocalOf(m); return l && !l.partial; }).length;
+    let text = st.text;
+    if (st.status === 'done') text = have ? weeklyMatHaveT('scanned', { n: have, count: st.count || 0 }) : weeklyMatHaveT('scannedNone', { count: st.count || 0 });
+    else if (st.status !== 'scanning' && st.needsPermission) text = weeklyMatHaveT('needPerm');
+    const btn = (st.status === 'scanning' || !weeklyMatCanPickFolder()) ? ''
+      : `<button type="button" class="btn-wireframe" id="wk-dl-check-local" style="font-size:11px;padding:3px 9px;">${materialsEscapeHtml(weeklyMatHaveT(st.status === 'done' ? 'rescanBtn' : 'checkBtn'))}</button>`;
+    el.innerHTML = text || btn ? `<span>${materialsEscapeHtml(text || '')}</span>${btn}` : '';
+    el.style.display = text || btn ? '' : 'none';
+  }
+
+  // Scan the save folder (and notes / Material status folders) with all their subfolders.
+  // request = true may show the browser's permission prompt (call it from a click).
+  async function weeklyMatCheckLocal(request, force) {
+    if (typeof matStatusEnsureScan !== 'function' || weeklyMatState.local.status === 'scanning') return 0;
+    weeklyMatState.local = { status: 'scanning', text: weeklyMatHaveT('scanning', { n: 0 }), needsPermission: false };
+    weeklyMatRenderLocalRow();
+    let res = null;
+    try {
+      res = await matStatusEnsureScan({
+        request: !!request,
+        force: !!force,
+        onProgress: (n) => {
+          weeklyMatState.local.text = weeklyMatHaveT('scanning', { n });
+          const el = document.querySelector('#wk-dl-local span');
+          if (el) el.textContent = weeklyMatState.local.text;
+        }
+      });
+    } catch (e) {
+      console.warn('[SPeCTRUM Pro] Folder scan failed:', e);
+    }
+    weeklyMatState.local = res && res.cache
+      ? { status: 'done', text: '', count: res.cache.count || 0, needsPermission: res.needsPermission }
+      : { status: 'idle', text: '', needsPermission: !!(res && res.needsPermission) };
+    const n = weeklyMatApplyLocal(weeklyMatVisibleMatches());
+    weeklyMatRenderList();
+    return n;
+  }
 
   function weeklyMatT(key, params) {
     return materialsT('materials', key, params || {});
@@ -72,6 +165,8 @@
     await weeklyMatIdbSet(WEEKLY_MAT_DIR_KEY, handle);
     weeklyMatRenderFolderRow();
     weeklyMatRenderPrefFolder();
+    // A new folder: look through it (and all its subfolders) for files already there.
+    if (document.getElementById('weekly-download-modal')) weeklyMatCheckLocal(false, true);
     return handle;
   }
 
@@ -195,6 +290,7 @@
           <span id="wk-dl-folder-label" class="wk-dl-folder-label"></span>
           <button type="button" class="btn-wireframe" id="wk-dl-change-folder" style="font-size:11px;padding:4px 10px;"></button>
         </div>
+        <div id="wk-dl-local" class="wk-dl-local" style="display:none;"></div>
         <div id="wk-dl-progress" class="wk-dl-progress" style="display:none;">
           <div class="wk-dl-progress-track"><div id="wk-dl-progress-fill" class="wk-dl-progress-fill"></div></div>
           <div id="wk-dl-progress-text" class="wk-dl-sub"></div>
@@ -228,11 +324,19 @@
       await weeklyMatRunScan(true);
     };
     overlay.querySelector('#wk-dl-start').onclick = () => weeklyMatStartDownload();
+    overlay.querySelector('#wk-dl-local').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'wk-dl-check-local' && !weeklyMatState.busy) weeklyMatCheckLocal(true, weeklyMatState.local.status === 'done');
+    });
     overlay.querySelector('#wk-dl-list').addEventListener('change', (e) => {
       const chk = e.target;
       if (!chk || !chk.classList.contains('wk-dl-file-chk')) return;
-      if (chk.checked) weeklyMatState.unchecked.delete(chk.dataset.key);
-      else weeklyMatState.unchecked.add(chk.dataset.key);
+      if (chk.checked) {
+        weeklyMatState.unchecked.delete(chk.dataset.key);
+        if (weeklyMatState.autoUnchecked.has(chk.dataset.key)) weeklyMatState.forced.add(chk.dataset.key);
+      } else {
+        weeklyMatState.unchecked.add(chk.dataset.key);
+        weeklyMatState.forced.delete(chk.dataset.key);
+      }
       weeklyMatUpdateStartButton();
     });
     return overlay;
@@ -243,6 +347,8 @@
     const next = Math.max(1, Math.min(20, (weeklyMatState.weekNum || 1) + delta));
     weeklyMatState.weekNum = next;
     weeklyMatState.unchecked = new Set();
+    weeklyMatState.autoUnchecked = new Set();
+    weeklyMatState.forced = new Set();
     weeklyMatRenderList();
   }
 
@@ -329,8 +435,10 @@
     if (visible.length === 0) {
       listEl.innerHTML = `<div class="wk-dl-empty">${materialsEscapeHtml(weeklyMatT('weeklyNoMatches', { n: range.weekNum }))}</div>`;
       weeklyMatUpdateStartButton();
+      weeklyMatRenderLocalRow();
       return;
     }
+    weeklyMatApplyLocal(visible);
 
     const byCourse = new Map();
     visible.forEach(m => {
@@ -346,6 +454,12 @@
         const key = weeklyMatFileKey(m);
         const checked = weeklyMatState.unchecked.has(key) ? '' : 'checked';
         const badge = (m.file.badge && m.file.badge.label) || (m.file.type === 'folder' ? 'FOLDER' : 'FILE');
+        const local = weeklyMatLocalOf(m);
+        const localTip = local ? (local.source === 'log' && !local.path ? weeklyMatHaveT('logged') : weeklyMatHaveT(local.partial ? 'otherAt' : 'foundAt', { path: local.path })) : '';
+        const localHtml = local
+          ? `<span class="wk-dl-have${local.partial ? ' is-partial' : ''}" title="${materialsEscapeHtml(localTip)}">${materialsEscapeHtml(weeklyMatHaveT(local.partial ? 'haveOther' : 'have'))}</span>
+            <span class="wk-dl-have-path" title="${materialsEscapeHtml(localTip)}">${materialsEscapeHtml(weeklyMatShortPath(local.path) || weeklyMatHaveT('logged'))}</span>`
+          : '';
         html += `
           <label class="wk-dl-file">
             <input type="checkbox" class="wk-dl-file-chk" data-key="${materialsEscapeHtml(key)}" ${checked}>
@@ -353,12 +467,14 @@
             <span class="wk-dl-file-title">${materialsEscapeHtml(m.file.title || 'File')}</span>
             <span class="wk-dl-cat wk-dl-cat-${m.category}">${materialsEscapeHtml(catLabel[m.category])}</span>
             <span class="wk-dl-section" title="${materialsEscapeHtml(m.sectionName)}">${materialsEscapeHtml(m.sectionName)}</span>
+            ${localHtml}
           </label>`;
       });
       html += '</div>';
     });
     listEl.innerHTML = html;
     weeklyMatUpdateStartButton();
+    weeklyMatRenderLocalRow();
   }
 
   async function weeklyMatRunScan(isRescan) {
@@ -384,6 +500,8 @@
     const overlay = weeklyMatEnsureDialog();
     weeklyMatState.weekNum = weeklyMatGetWeekRange(null).weekNum;
     weeklyMatState.unchecked = new Set();
+    weeklyMatState.autoUnchecked = new Set();
+    weeklyMatState.forced = new Set();
     weeklyMatState.preferredFormat = await weeklyMatLoadPreferredFormat();
     if (!weeklyMatState.dirHandle && weeklyMatCanPickFolder()) {
       weeklyMatState.dirHandle = await weeklyMatIdbGet(WEEKLY_MAT_DIR_KEY);
@@ -397,6 +515,8 @@
 
     const hasData = weeklyMatCourses().some(c => c.loaded && Array.isArray(c.sections) && c.sections.length > 0);
     if (!hasData && !materialsIsScanningMaterials) await weeklyMatRunScan(false);
+    // Folders already allowed this session are searched right away; others need a click.
+    weeklyMatCheckLocal(false);
   }
 
   // --- Download ---
@@ -523,16 +643,32 @@
       }
     }
 
+    // Never searched the folders yet: do it now (the permission was just granted), and stop if it
+    // unticks anything so the user sees what is already there before downloading.
+    if (root && weeklyMatState.local.status !== 'done') {
+      const found = await weeklyMatCheckLocal(true);
+      if (found > 0) {
+        weeklyMatSetProgress(0, 1, weeklyMatHaveT('foundNow', { n: found }));
+        return;
+      }
+    }
+    const finalSel = weeklyMatSelectedMatches();
+    if (!finalSel.length) return;
+
     weeklyMatState.busy = true;
     weeklyMatUpdateStartButton();
 
-    const { saved, skipped, failed } = await weeklyMatDownloadMatches(selected, root, weeklyMatState.weekNum, (i, total, m) => {
+    const { saved, skipped, failed } = await weeklyMatDownloadMatches(finalSel, root, weeklyMatState.weekNum, (i, total, m) => {
       weeklyMatSetProgress(i, total, `${i + 1} / ${total} · ${m.file.title}`);
     });
 
-    weeklyMatSetProgress(selected.length, selected.length, weeklyMatT('weeklyDone', { saved, skipped, failed }));
+    weeklyMatSetProgress(finalSel.length, finalSel.length, weeklyMatT('weeklyDone', { saved, skipped, failed }));
     weeklyMatState.busy = false;
     weeklyMatUpdateStartButton();
+    if (root) {
+      weeklyMatState.local.status = 'idle';
+      weeklyMatCheckLocal(false, true);
+    }
   }
 
   function weeklyMatBindEntryButton() {

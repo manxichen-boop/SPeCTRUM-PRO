@@ -1384,6 +1384,10 @@ body.is-inspector-dragging * {
 .wk-dl-progress { padding: 6px 18px 10px; }
 .wk-dl-progress-track { height: 4px; background: var(--bg-subtle); border-radius: 2px; overflow: hidden; }
 .wk-dl-progress-fill { width: 0%; height: 100%; background: var(--bg-primary-cta); transition: width 0.2s; }
+.wk-dl-local { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 18px; font-size: 11.5px; color: var(--text-secondary); border-top: 1px solid var(--border-hairline); }
+.wk-dl-have { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--signal-attendance-bg, #ecfdf5); color: var(--signal-attendance-text, #047857); flex-shrink: 0; }
+.wk-dl-have.is-partial { background: var(--signal-assignment-bg, #fff7ed); color: var(--signal-assignment-text, #c2410c); }
+.wk-dl-have-path { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; color: var(--text-muted); flex-shrink: 1; }
 
 /* Weekly routine dialog (frontend/materials/weekly-routine.js) */
 .wr-body { display: flex; flex-direction: column; gap: 10px; }
